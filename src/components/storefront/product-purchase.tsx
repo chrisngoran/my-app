@@ -47,7 +47,7 @@ export function ProductPurchase({
 
   if (hidden) {
     return (
-      <div className="border-y border-border py-4">
+      <div>
         <p className="font-semibold text-brand"><T k="notOnSale" /></p>
         <p className="mt-1 text-sm text-muted"><T k="notOnSaleLead" /></p>
         <a href={askNextRoastLink()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-3">
@@ -61,7 +61,7 @@ export function ProductPurchase({
   // No real price yet: the cooperative quotes it and confirms availability on WhatsApp.
   if (!priceShown) {
     return (
-      <div className="border-y border-border py-5">
+      <div>
         <p className="type-data text-[1.75rem] text-brand">{t.priceOnRequest}</p>
         <p className="mt-1 text-sm text-muted">{t.coffeeOrderNote}</p>
         <a href={askPriceLink(name)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-lg mt-4 w-full">
@@ -74,7 +74,7 @@ export function ProductPurchase({
 
   return (
     // No card at any width: hairlines set it apart, so the parchment lot record stays the page's only filled panel.
-    <div className="border-y border-border py-5">
+    <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <Price xaf={priceXaf} className="type-data min-w-0 text-[2rem] text-brand [overflow-wrap:anywhere]" />
         {/* Always laid out, hidden at one bag, so the first "+" tap does not push the stepper down. */}

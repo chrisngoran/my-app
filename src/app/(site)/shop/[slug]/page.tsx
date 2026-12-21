@@ -111,9 +111,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </ol>
       </nav>
 
-      {/* Two columns from md, so a tablet or a phone held sideways sees the price without scrolling two screens. */}
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:mt-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="relative overflow-hidden rounded-2xl bg-accent-soft md:sticky md:top-6 md:self-start">
+      {/*
+        Amazon-style product page: picture, then the facts, then a buy box.
+        Phones: picture, title, buy box, facts. md: picture beside the rest.
+        lg: three columns, with the buy box kept in view.
+      */}
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:mt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_18rem] lg:gap-x-8">
+        <div className="relative self-start overflow-hidden rounded-2xl bg-accent-soft md:row-span-3 md:sticky md:top-36 lg:row-span-2">
           <LiveProductImage
             slug={product.slug}
             fallbackSrc={product.image}
@@ -146,6 +150,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             className="type-lead mt-4 max-w-[60ch] text-foreground [overflow-wrap:anywhere]"
           />
 
+        </div>
+
+        <aside
+          aria-label="Order"
+          className="self-start rounded-2xl border border-border bg-surface p-5 md:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-36"
+        >
+            <ProductPurchase slug={product.slug} name={product.name} priceXaf={product.priceXaf} stock={product.stock} />
+          <ShareLinks path={`/shop/${product.slug}`} text={`${product.name} from GREENVENTURES Cooperative Society Ltd, Kumbo:`} />
+          <p className="mt-3 flex items-center gap-2 text-sm text-muted">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            <T k="shipsFrom" />
+          </p>
+        </aside>
+
+        <div className="min-w-0 md:col-start-2 lg:row-start-2">
           {product.cuppingNotes.length > 0 && (
             <section aria-labelledby="notes-heading" className="mt-6">
               <h2 id="notes-heading" className="type-label text-muted">
@@ -160,11 +182,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </ul>
             </section>
           )}
-
-          <div className="mt-6">
-            <ProductPurchase slug={product.slug} name={product.name} priceXaf={product.priceXaf} stock={product.stock} />
-            <ShareLinks path={`/shop/${product.slug}`} text={`${product.name} from GREENVENTURES Cooperative Society Ltd, Kumbo:`} />
-          </div>
 
           {lot && <LotTag lot={lot} growers={growers} className="mt-8" />}
           {rotating && published.lots && (

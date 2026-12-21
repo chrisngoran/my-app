@@ -123,6 +123,14 @@ const T = {
     myAccount: "My account",
     ourFarmers: "Our farmers",
     allRightsReserved: "All rights reserved.",
+    searchLabel: "Search coffee",
+    searchPlaceholder: "Search coffee, e.g. green",
+    resultsFor: "results for",
+    clearSearch: "Clear search",
+    categoryHeading: "Category",
+    noResults: "No coffee matches your search. Try other words, or ask us on WhatsApp.",
+    shipsFrom: "Ships from Kumbo, North West Region",
+    aboutItem: "About this coffee",
     traceHeroLead: "Every bag of GREENVENTURES coffee carries a lot code. Scan the QR code or type the code below to see who grew your coffee, where, when it was harvested and how it scored.",
     traceHero: "Trace your bag to the farm",
     traceHowHeading: "How traceability works",
@@ -307,6 +315,14 @@ const T = {
     myAccount: "Mon compte",
     ourFarmers: "Nos agriculteurs",
     allRightsReserved: "Tous droits réservés.",
+    searchLabel: "Rechercher du café",
+    searchPlaceholder: "Rechercher, par ex. café vert",
+    resultsFor: "résultats pour",
+    clearSearch: "Effacer la recherche",
+    categoryHeading: "Catégorie",
+    noResults: "Aucun café ne correspond à votre recherche. Essayez d'autres mots, ou demandez-nous sur WhatsApp.",
+    shipsFrom: "Expédié depuis Kumbo, Région du Nord-Ouest",
+    aboutItem: "À propos de ce café",
     traceHeroLead: "Chaque sac de café GREENVENTURES porte un code de lot. Scannez le code QR ou saisissez le code ci-dessous pour voir qui a cultivé votre café, où, quand il a été récolté et comment il a été noté.",
     traceHero: "Retracez votre sac jusqu'à la ferme",
     traceHowHeading: "Comment fonctionne la traçabilité",
@@ -491,6 +507,14 @@ export interface Translations {
   myAccount: string;
   ourFarmers: string;
   allRightsReserved: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  resultsFor: string;
+  clearSearch: string;
+  categoryHeading: string;
+  noResults: string;
+  shipsFrom: string;
+  aboutItem: string;
   traceHeroLead: string;
   traceHero: string;
   traceHowHeading: string;
