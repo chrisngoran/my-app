@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import cherries from "@/assets/story/cherries.jpg";
+import handSorting from "@/assets/story/hand-sorting.jpg";
+import millHuller from "@/assets/story/mill-huller.jpg";
 import millLine from "@/assets/story/mill-line.jpg";
+import { OriginFacts } from "@/components/buyers/origin-facts";
 import { LotsList } from "@/components/buyers/lots-list";
 import { QuoteForm } from "@/components/buyers/quote-form";
 import { T } from "@/components/t";
@@ -51,6 +55,9 @@ export default function BuyPage() {
             className="aspect-[4/3] w-full rounded-2xl object-cover object-top"
           />
         </div>
+        <div className="pb-4">
+          <OriginFacts tone="dark" />
+        </div>
       </section>
 
       <section id="lots" aria-labelledby="lots-heading" className="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:py-16">
@@ -97,7 +104,7 @@ export default function BuyPage() {
             <p className="mt-2 max-w-[60ch] text-muted">
               <T k="formLead" />
             </p>
-            <div className="mt-6">
+            <div className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-8">
               <QuoteForm lotCodes={saleLots.map((l) => l.code)} />
             </div>
           </div>
@@ -122,6 +129,29 @@ export default function BuyPage() {
 
       <section aria-labelledby="trust-heading" className="mx-auto max-w-6xl px-4 pb-4">
         <div className="border-t border-brand/20 pt-10">
+          <div className="mb-10 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 sm:grid-cols-[2fr_1fr_1fr] sm:gap-4">
+            <Image
+              src={millHuller}
+              alt="A green-painted processing machine marked Green Ventures, with a hopper, fan housing and belt-driven motor"
+              sizes="(min-width: 640px) 50vw, 100vw"
+              placeholder="blur"
+              className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover sm:col-span-1 sm:row-span-1 sm:h-full"
+            />
+            <Image
+              src={handSorting}
+              alt="Women at long tables under a tin roof, sorting green coffee beans by hand"
+              sizes="(min-width: 640px) 25vw, 50vw"
+              placeholder="blur"
+              className="aspect-[3/4] w-full rounded-2xl object-cover"
+            />
+            <Image
+              src={cherries}
+              alt="A cluster of Arabica coffee cherries on the branch, most ripe red, some still orange and green"
+              sizes="(min-width: 640px) 25vw, 50vw"
+              placeholder="blur"
+              className="aspect-[3/4] w-full rounded-2xl object-cover"
+            />
+          </div>
           <h2 id="trust-heading" className="type-h2 text-brand">
             <T k="trustHeading" />
           </h2>

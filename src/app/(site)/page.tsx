@@ -9,6 +9,7 @@ import { SHIPPING_XAF } from "@/components/storefront/catalog";
 import { HeroRidge } from "@/components/storefront/hero-art";
 import { StageIcon } from "@/components/process/stage-icon";
 import { LotsList } from "@/components/buyers/lots-list";
+import { OriginFacts } from "@/components/buyers/origin-facts";
 import { RipenOnView } from "@/components/storefront/ripen-on-view";
 import { LotSearch } from "@/components/trace/lot-search";
 import { formatFcfaText } from "@/lib/currency";
@@ -123,29 +124,9 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            // How buying works, said once, where a business buyer looks first.
-            <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:flex-row sm:items-center sm:justify-between lg:py-8">
-              <div>
-                <p className="type-title text-brand">
-                  <T k="orderStripTitle" />
-                </p>
-                <p className="mt-1 text-muted">
-                  <T k="orderStripText" />
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
-                <a
-                  href={whatsappLink(`Hello ${cooperative.shortName}, I would like to order coffee.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <T k="messageOnWhatsApp" />
-                </a>
-                <a href={phoneLink()} className="type-data inline-flex min-h-11 items-center text-lg text-brand underline-offset-4 hover:underline">
-                  <span className="whitespace-nowrap">{cooperative.phone}</span>
-                </a>
-              </div>
+            // The facts a green coffee buyer looks for first.
+            <div className="py-2">
+              <OriginFacts />
             </div>
           )}
         </div>

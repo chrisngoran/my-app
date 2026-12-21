@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import handSorting from "@/assets/story/hand-sorting.jpg";
 import { T } from "@/components/t";
 import type { SaleLot } from "@/lib/types";
 
@@ -10,16 +12,30 @@ import type { SaleLot } from "@/lib/types";
 export function LotsList({ lots }: { lots: SaleLot[] }) {
   if (lots.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-field-border p-6 sm:p-8">
-        <p className="type-title text-brand">
-          <T k="lotsSoonTitle" />
-        </p>
-        <p className="mt-2 max-w-[60ch] text-foreground">
-          <T k="lotsSoonText" />
-        </p>
-        <Link href="/buy?type=sample#quote" className="btn btn-primary mt-5">
-          <T k="requestSample" />
-        </Link>
+      <div className="grid overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <Image
+          src={handSorting}
+          alt="Women at long tables under a tin roof, sorting green coffee beans by hand"
+          sizes="(min-width: 768px) 40vw, 100vw"
+          placeholder="blur"
+          className="h-56 w-full object-cover md:h-full"
+        />
+        <div className="flex flex-col justify-center p-6 sm:p-8">
+          <p className="type-h2 text-brand">
+            <T k="lotsSoonTitle" />
+          </p>
+          <p className="type-lead mt-3 max-w-[52ch] text-foreground">
+            <T k="lotsSoonText" />
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link href="/buy?type=sample#quote" className="btn btn-primary btn-lg">
+              <T k="requestSample" />
+            </Link>
+            <Link href="/buy?type=quote#quote" className="btn btn-secondary btn-lg">
+              <T k="getQuote" />
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }

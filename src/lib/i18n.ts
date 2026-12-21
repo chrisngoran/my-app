@@ -123,6 +123,15 @@ const T = {
     myAccount: "My account",
     ourFarmers: "Our farmers",
     allRightsReserved: "All rights reserved.",
+    factOrigin: "Origin",
+    factOriginValue: "Kumbo, Bui highlands, Cameroon",
+    factAltitude: "Altitude",
+    factAltitudeValue: "1,600 to 2,000 m",
+    factSold: "Sold as",
+    factSoldValue: "Green Arabica, by the bag",
+    factOrder: "Order by",
+    factOrderValue: "WhatsApp, phone or email",
+    atCoopHeading: "At the cooperative",
     buyNav: "Buy green coffee",
     getQuote: "Get a quote",
     requestSample: "Request a sample",
@@ -354,6 +363,15 @@ const T = {
     myAccount: "Mon compte",
     ourFarmers: "Nos agriculteurs",
     allRightsReserved: "Tous droits réservés.",
+    factOrigin: "Origine",
+    factOriginValue: "Kumbo, hautes terres du Bui, Cameroun",
+    factAltitude: "Altitude",
+    factAltitudeValue: "1 600 à 2 000 m",
+    factSold: "Vendu en",
+    factSoldValue: "Arabica vert, au sac",
+    factOrder: "Commande par",
+    factOrderValue: "WhatsApp, téléphone ou e-mail",
+    atCoopHeading: "À la coopérative",
     buyNav: "Acheter du café vert",
     getQuote: "Demander un devis",
     requestSample: "Demander un échantillon",
@@ -585,6 +603,15 @@ export interface Translations {
   myAccount: string;
   ourFarmers: string;
   allRightsReserved: string;
+  factOrigin: string;
+  factOriginValue: string;
+  factAltitude: string;
+  factAltitudeValue: string;
+  factSold: string;
+  factSoldValue: string;
+  factOrder: string;
+  factOrderValue: string;
+  atCoopHeading: string;
   buyNav: string;
   getQuote: string;
   requestSample: string;
