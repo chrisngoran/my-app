@@ -10,6 +10,7 @@ import { customerId } from "@/lib/customer-session";
 import { customerById, hasDatabase, ordersForCustomer } from "@/lib/db";
 import { googleClientConfigured } from "@/lib/google-auth";
 import { T } from "@/components/t";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "My account",
@@ -24,7 +25,7 @@ const SIGNIN_ERRORS: Record<string, string> = {
 export default function AccountPage({ searchParams }: { searchParams: Promise<{ signin?: string }> }) {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-56 bg-accent sm:h-72" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-64 bg-accent sm:h-72" />
       <div className="relative mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:pt-12">
         <Suspense fallback={<div className="h-80 animate-pulse rounded-3xl bg-border/40 motion-reduce:animate-none" />}>
           <Account searchParams={searchParams} />
@@ -42,73 +43,105 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
   if (!id || !customer) {
     const canSignIn = hasDatabase() && googleClientConfigured();
     return (
-      <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-float lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="relative h-48 sm:h-64 lg:h-auto">
-          <Image
-            src={cherries}
-            alt="A cluster of Arabica coffee cherries on the branch, most ripe red, some still orange and green"
-            sizes="(min-width: 1024px) 460px, 100vw"
-            placeholder="blur"
-            priority
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <p className="absolute inset-x-5 bottom-4 text-sm font-semibold text-white">
-            <T k="accountPhotoCaption" />
-          </p>
-        </div>
-        <div className="p-6 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent"><T k="myAccount" /></p>
-          <h1 className="type-h2 mt-2 text-brand"><T k="accountWelcome" /></h1>
-          <p className="type-lead mt-3 text-muted"><T k="accountLead" /></p>
-          <ul className="mt-6 space-y-3">
-            {(["accountPerk1", "accountPerk2", "accountPerk3"] as const).map((k) => (
-              <li key={k} className="flex items-start gap-3">
-                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+      <>
+        <header className="on-dark max-w-2xl text-white">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-soft"><T k="myAccount" /></p>
+          <h1 className="type-h1 mt-2 text-white"><T k="accountWelcome" /></h1>
+          <p className="type-lead mt-3 text-white/85"><T k="accountLead" /></p>
+        </header>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
+          <section aria-labelledby="signin-heading" className="overflow-hidden rounded-3xl border border-border bg-surface shadow-float">
+            <div className="relative h-40 sm:h-52">
+              <Image
+                src={cherries}
+                alt="A cluster of Arabica coffee cherries on the branch, most ripe red, some still orange and green"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                placeholder="blur"
+                priority
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <p className="absolute inset-x-5 bottom-3 text-sm font-semibold text-white">
+                <T k="accountPhotoCaption" />
+              </p>
+            </div>
+            <div className="p-6 sm:p-8">
+              <h2 id="signin-heading" className="type-title text-brand"><T k="accountSignInTitle" /></h2>
+              {SIGNIN_ERRORS[reason] && (
+                <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
+                  {SIGNIN_ERRORS[reason]}
+                </p>
+              )}
+              {canSignIn ? (
+                <a
+                  href="/api/auth/google?as=customer&next=%2Faccount"
+                  className="press mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-xl border border-field-border bg-white px-5 text-base font-semibold text-[#1f1f1f] shadow-sm pointer-fine:hover:shadow-md"
+                >
+                  <GoogleMark />
+                  <T k="continueWithGoogle" />
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="mt-5 flex min-h-14 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-field-border bg-white px-5 text-base font-semibold text-[#1f1f1f] opacity-50"
+                >
+                  <GoogleMark />
+                  <T k="continueWithGoogle" />
                 </span>
-                <span className="font-medium text-foreground"><T k={k} /></span>
-              </li>
-            ))}
-          </ul>
-          {SIGNIN_ERRORS[reason] && (
-            <p role="alert" className="mt-6 rounded-lg bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
-              {SIGNIN_ERRORS[reason]}
-            </p>
-          )}
-          {canSignIn ? (
-            <>
+              )}
+              <p className="mt-3 text-center text-xs text-muted">
+                <T k={canSignIn ? "accountPrivacy" : "accountsOff"} />
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-border pt-6">
+                {(["accountPerk1", "accountPerk2", "accountPerk3"] as const).map((k) => (
+                  <li key={k} className="flex items-start gap-3">
+                    <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="text-foreground"><T k={k} /></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <div className="grid gap-6">
+            <section aria-labelledby="guest-heading" className="rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-8">
+              <h2 id="guest-heading" className="type-title text-brand"><T k="accountGuestTitle" /></h2>
+              <p className="mt-2 text-sm text-muted"><T k="trackLead" /></p>
+              <form action="/track" className="mt-5 flex gap-2">
+                <label className="min-w-0 flex-1">
+                  <span className="sr-only">Order reference</span>
+                  <input
+                    name="ref"
+                    placeholder="GV-7K3PQ"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="block min-h-12 w-full rounded-lg border border-field-border bg-surface px-3 text-base uppercase tracking-wide text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+                  />
+                </label>
+                <button type="submit" className="btn btn-primary">
+                  <T k="trackAction" />
+                </button>
+              </form>
+            </section>
+
+            <section className="rounded-3xl bg-accent-soft p-6 sm:p-8">
+              <p className="font-semibold text-brand"><T k="accountHelp" /></p>
               <a
-                href="/api/auth/google?as=customer&next=%2Faccount"
-                className="press mt-7 flex min-h-14 w-full items-center justify-center gap-3 rounded-xl border border-field-border bg-white px-5 text-base font-semibold text-[#1f1f1f] shadow-sm pointer-fine:hover:shadow-md"
+                href={whatsappLink("Hello GREENVENTURES, I have a question about my order.")}
+                className="mt-2 inline-flex font-semibold text-accent underline underline-offset-[3px]"
               >
-                <GoogleMark />
-                <T k="continueWithGoogle" />
+                <T k="accountHelpAction" />
               </a>
-              <p className="mt-3 text-center text-xs text-muted"><T k="accountPrivacy" /></p>
-            </>
-          ) : (
-            <>
-              <span
-                aria-disabled="true"
-                className="mt-7 flex min-h-14 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-field-border bg-white px-5 text-base font-semibold text-[#1f1f1f] opacity-50"
-              >
-                <GoogleMark />
-                <T k="continueWithGoogle" />
-              </span>
-              <p className="mt-3 text-center text-xs text-muted"><T k="accountsOff" /></p>
-            </>
-          )}
-          <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted"><T k="accountNoSignIn" /></p>
-            <Link href="/track" className="btn btn-secondary shrink-0">
-              <T k="trackMyOrder" />
-            </Link>
+            </section>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 

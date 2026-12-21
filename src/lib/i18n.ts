@@ -207,6 +207,11 @@ const T = {
     accountPrivacy: "We only use your name and email to show your orders.",
     accountNoSignIn: "Just want to follow one order? No account needed.",
     accountPhotoCaption: "Highland Arabica, Kumbo, Cameroon",
+    accountSignInTitle: "Sign in",
+    accountGuestTitle: "No account? Follow one order",
+    accountHelp: "Questions about an order?",
+    accountHelpAction: "Message us on WhatsApp",
+    trackAction: "Track",
     myOrders: "My orders",
     ordersLoadFailed: "Your orders could not be loaded just now. Try again in a minute.",
     browseCoffee: "Browse the coffee",
@@ -454,6 +459,11 @@ const T = {
     accountPrivacy: "Nous utilisons seulement votre nom et votre e-mail pour afficher vos commandes.",
     accountNoSignIn: "Vous voulez juste suivre une commande ? Pas besoin de compte.",
     accountPhotoCaption: "Arabica des hauts plateaux, Kumbo, Cameroun",
+    accountSignInTitle: "Se connecter",
+    accountGuestTitle: "Pas de compte ? Suivez une commande",
+    accountHelp: "Une question sur une commande ?",
+    accountHelpAction: "Écrivez-nous sur WhatsApp",
+    trackAction: "Suivre",
     myOrders: "Mes commandes",
     ordersLoadFailed: "Vos commandes n'ont pas pu être chargées. Réessayez dans une minute.",
     browseCoffee: "Voir le café",
@@ -701,6 +711,11 @@ export interface Translations {
   accountPrivacy: string;
   accountNoSignIn: string;
   accountPhotoCaption: string;
+  accountSignInTitle: string;
+  accountGuestTitle: string;
+  accountHelp: string;
+  accountHelpAction: string;
+  trackAction: string;
   myOrders: string;
   ordersLoadFailed: string;
   browseCoffee: string;
