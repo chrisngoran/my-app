@@ -13,7 +13,7 @@ import { useStore } from "./store-provider";
 
 function NavLinks({ pathname, labels }: { pathname: string | null; labels: string[] }) {
   const NAV = [
-    { href: "/shop", label: labels[0] },
+    { href: "/buy", label: labels[0] },
     { href: "/our-story", label: labels[1] },
     { href: "/process", label: labels[2] },
     { href: "/trace", label: labels[3] },
@@ -101,7 +101,7 @@ function OrderPill({ className = "" }: { className?: string }) {
 export function SiteHeader() {
   const { currency, setCurrency, lang, setLang } = useStore();
   const t = getT(lang);
-  const navLabels = [t.shop, t.ourStory, t.ourProcess, t.traceABag];
+  const navLabels = [t.buyNav, t.ourStory, t.ourProcess, t.traceABag];
   // Screen readers and translation tools read the page in the language shown.
   useEffect(() => {
     document.documentElement.lang = lang;

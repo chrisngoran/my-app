@@ -20,11 +20,10 @@ const footerLink = "inline-flex min-h-11 items-center text-sand underline-offset
 type FooterLink = { href: string; label: keyof Translations };
 
 const COFFEE: FooterLink[] = [
-  { href: "/shop", label: "allCoffee" },
-  { href: "/shop?category=roasted", label: "categoryRoasted" },
-  { href: "/shop?category=green", label: "categoryGreen" },
-  { href: "/shop?category=subscription", label: "categorySubscription" },
-  { href: "/track", label: "trackMyOrder" },
+  { href: "/buy", label: "buyNav" },
+  { href: "/buy#lots", label: "lotsHeading" },
+  { href: "/buy?type=sample#quote", label: "requestSample" },
+  { href: "/buy?type=quote#quote", label: "getQuote" },
 ];
 
 const COOPERATIVE: FooterLink[] = [
@@ -70,7 +69,7 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 text-mist-on-soil">{cooperative.location}</p>
         </div>
-        <LinkColumn id="footer-coffee" title="footerCoffee" links={COFFEE} />
+        <LinkColumn id="footer-coffee" title="forBuyers" links={COFFEE} />
         <LinkColumn id="footer-coop" title="footerCooperative" links={COOPERATIVE} />
         <div className="flex min-w-0 flex-col items-start">
           <h2 className="type-label text-sand">

@@ -123,6 +123,53 @@ const T = {
     myAccount: "My account",
     ourFarmers: "Our farmers",
     allRightsReserved: "All rights reserved.",
+    buyNav: "Buy green coffee",
+    getQuote: "Get a quote",
+    requestSample: "Request a sample",
+    buyHeading: "Green Arabica from Kumbo, for roasters and exporters",
+    buyLead: "We sell our members' green coffee by the bag. Ask for a sample, then a quote for the volume you need.",
+    heroBuyLead: "Our member families grow Arabica on the volcanic slopes of the Bui highlands, between 1,600 and 2,000 metres. We process it together and sell it as green coffee by the bag.",
+    lotsHeading: "Current lots",
+    lotsLead: "Green coffee we have in store now, by lot.",
+    lotCodeLabel: "Lot",
+    lotProcess: "Process",
+    lotOrigin: "Origin",
+    lotAltitude: "Altitude",
+    lotGrade: "Grade",
+    lotHarvest: "Harvest",
+    lotBags: "Bags available",
+    lotBagSize: "kg bags",
+    lotsSoonTitle: "This season's lots are being graded",
+    lotsSoonText: "Ask for a sample now and we will tell you what is in store, with its grade and the bags available.",
+    buyStepsHeading: "How buying works",
+    buyStep1Title: "Request a sample",
+    buyStep1Text: "Tell us which lot, or what you are looking for, and where to send it.",
+    buyStep2Title: "Get a quote",
+    buyStep2Text: "Tell us the volume and where it should go. We reply with the price, packing and delivery.",
+    buyStep3Title: "Confirm and ship",
+    buyStep3Text: "Once you confirm, we prepare your bags in Kumbo and agree the payment and shipping with you.",
+    formHeading: "Ask for a sample or a quote",
+    formLead: "Fill in what you know. Your request opens in WhatsApp, ready to send, or you can email it.",
+    formWant: "I would like",
+    formSample: "A sample",
+    formQuote: "A quote",
+    formName: "Your name",
+    formCompany: "Company (optional)",
+    formPlace: "Town and country",
+    formLot: "Coffee",
+    formAnyLot: "Any green Arabica",
+    formQty: "Quantity",
+    formUnitKg: "kg",
+    formUnitBags: "bags",
+    formDelivery: "Deliver to",
+    formNotes: "Anything else (optional)",
+    formSendWhatsApp: "Send on WhatsApp",
+    formSendEmail: "Email it instead",
+    formNeedName: "Add your name and town to send.",
+    trustHeading: "Where your beans come from",
+    trustLead: "Every bag starts on a member's family plot around Kumbo, and goes through our own wet mill, dry mill and hand sorting.",
+    quoteOnWhatsApp: "Get a quote",
+    forBuyers: "For buyers",
     traceHeroLead: "Every bag of GREENVENTURES coffee carries a lot code. Scan the QR code or type the code below to see who grew your coffee, where, when it was harvested and how it scored.",
     traceHero: "Trace your bag to the farm",
     traceHowHeading: "How traceability works",
@@ -307,6 +354,53 @@ const T = {
     myAccount: "Mon compte",
     ourFarmers: "Nos agriculteurs",
     allRightsReserved: "Tous droits réservés.",
+    buyNav: "Acheter du café vert",
+    getQuote: "Demander un devis",
+    requestSample: "Demander un échantillon",
+    buyHeading: "Arabica vert de Kumbo, pour torréfacteurs et exportateurs",
+    buyLead: "Nous vendons le café vert de nos membres au sac. Demandez un échantillon, puis un devis pour le volume souhaité.",
+    heroBuyLead: "Nos familles membres cultivent l'Arabica sur les pentes volcaniques du Bui, entre 1 600 et 2 000 mètres. Nous le transformons ensemble et le vendons en café vert, au sac.",
+    lotsHeading: "Lots disponibles",
+    lotsLead: "Le café vert disponible en ce moment, par lot.",
+    lotCodeLabel: "Lot",
+    lotProcess: "Traitement",
+    lotOrigin: "Origine",
+    lotAltitude: "Altitude",
+    lotGrade: "Grade",
+    lotHarvest: "Récolte",
+    lotBags: "Sacs disponibles",
+    lotBagSize: "sacs de kg",
+    lotsSoonTitle: "Les lots de cette saison sont en cours de classement",
+    lotsSoonText: "Demandez un échantillon dès maintenant et nous vous dirons ce qui est en stock, avec le grade et les sacs disponibles.",
+    buyStepsHeading: "Comment acheter",
+    buyStep1Title: "Demandez un échantillon",
+    buyStep1Text: "Dites-nous quel lot, ou ce que vous cherchez, et où l'envoyer.",
+    buyStep2Title: "Recevez un devis",
+    buyStep2Text: "Indiquez le volume et la destination. Nous répondons avec le prix, l'emballage et la livraison.",
+    buyStep3Title: "Confirmez et expédiez",
+    buyStep3Text: "Une fois confirmé, nous préparons vos sacs à Kumbo et convenons du paiement et de l'expédition avec vous.",
+    formHeading: "Demandez un échantillon ou un devis",
+    formLead: "Remplissez ce que vous savez. Votre demande s'ouvre dans WhatsApp, prête à envoyer, ou vous pouvez l'envoyer par e-mail.",
+    formWant: "Je souhaite",
+    formSample: "Un échantillon",
+    formQuote: "Un devis",
+    formName: "Votre nom",
+    formCompany: "Entreprise (facultatif)",
+    formPlace: "Ville et pays",
+    formLot: "Café",
+    formAnyLot: "Tout Arabica vert",
+    formQty: "Quantité",
+    formUnitKg: "kg",
+    formUnitBags: "sacs",
+    formDelivery: "Livrer à",
+    formNotes: "Autre chose (facultatif)",
+    formSendWhatsApp: "Envoyer sur WhatsApp",
+    formSendEmail: "L'envoyer par e-mail",
+    formNeedName: "Ajoutez votre nom et votre ville pour envoyer.",
+    trustHeading: "D'où viennent vos grains",
+    trustLead: "Chaque sac commence sur la parcelle familiale d'un membre autour de Kumbo, et passe par notre propre dépulpage, notre usine de décorticage et le tri à la main.",
+    quoteOnWhatsApp: "Demander un devis",
+    forBuyers: "Pour les acheteurs",
     traceHeroLead: "Chaque sac de café GREENVENTURES porte un code de lot. Scannez le code QR ou saisissez le code ci-dessous pour voir qui a cultivé votre café, où, quand il a été récolté et comment il a été noté.",
     traceHero: "Retracez votre sac jusqu'à la ferme",
     traceHowHeading: "Comment fonctionne la traçabilité",
@@ -491,6 +585,53 @@ export interface Translations {
   myAccount: string;
   ourFarmers: string;
   allRightsReserved: string;
+  buyNav: string;
+  getQuote: string;
+  requestSample: string;
+  buyHeading: string;
+  buyLead: string;
+  heroBuyLead: string;
+  lotsHeading: string;
+  lotsLead: string;
+  lotCodeLabel: string;
+  lotProcess: string;
+  lotOrigin: string;
+  lotAltitude: string;
+  lotGrade: string;
+  lotHarvest: string;
+  lotBags: string;
+  lotBagSize: string;
+  lotsSoonTitle: string;
+  lotsSoonText: string;
+  buyStepsHeading: string;
+  buyStep1Title: string;
+  buyStep1Text: string;
+  buyStep2Title: string;
+  buyStep2Text: string;
+  buyStep3Title: string;
+  buyStep3Text: string;
+  formHeading: string;
+  formLead: string;
+  formWant: string;
+  formSample: string;
+  formQuote: string;
+  formName: string;
+  formCompany: string;
+  formPlace: string;
+  formLot: string;
+  formAnyLot: string;
+  formQty: string;
+  formUnitKg: string;
+  formUnitBags: string;
+  formDelivery: string;
+  formNotes: string;
+  formSendWhatsApp: string;
+  formSendEmail: string;
+  formNeedName: string;
+  trustHeading: string;
+  trustLead: string;
+  quoteOnWhatsApp: string;
+  forBuyers: string;
   traceHeroLead: string;
   traceHero: string;
   traceHowHeading: string;
