@@ -200,6 +200,13 @@ const T = {
     accountLead: "Sign in to see every order you have sent, and where each one is.",
     continueWithGoogle: "Continue with Google",
     accountsOff: "Accounts are not switched on yet.",
+    accountWelcome: "Welcome back",
+    accountPerk1: "Every order you have sent, in one place",
+    accountPerk2: "See where each order is, step by step",
+    accountPerk3: "No new password: sign in with Google",
+    accountPrivacy: "We only use your name and email to show your orders.",
+    accountNoSignIn: "Just want to follow one order? No account needed.",
+    accountPhotoCaption: "Highland Arabica, Kumbo, Cameroon",
     myOrders: "My orders",
     ordersLoadFailed: "Your orders could not be loaded just now. Try again in a minute.",
     browseCoffee: "Browse the coffee",
@@ -440,6 +447,13 @@ const T = {
     accountLead: "Connectez-vous pour voir toutes vos commandes et où en est chacune.",
     continueWithGoogle: "Continuer avec Google",
     accountsOff: "Les comptes ne sont pas encore activés.",
+    accountWelcome: "Bon retour parmi nous",
+    accountPerk1: "Toutes vos commandes, au même endroit",
+    accountPerk2: "Où en est chaque commande, étape par étape",
+    accountPerk3: "Aucun nouveau mot de passe : connexion avec Google",
+    accountPrivacy: "Nous utilisons seulement votre nom et votre e-mail pour afficher vos commandes.",
+    accountNoSignIn: "Vous voulez juste suivre une commande ? Pas besoin de compte.",
+    accountPhotoCaption: "Arabica des hauts plateaux, Kumbo, Cameroun",
     myOrders: "Mes commandes",
     ordersLoadFailed: "Vos commandes n'ont pas pu être chargées. Réessayez dans une minute.",
     browseCoffee: "Voir le café",
@@ -680,6 +694,13 @@ export interface Translations {
   accountLead: string;
   continueWithGoogle: string;
   accountsOff: string;
+  accountWelcome: string;
+  accountPerk1: string;
+  accountPerk2: string;
+  accountPerk3: string;
+  accountPrivacy: string;
+  accountNoSignIn: string;
+  accountPhotoCaption: string;
   myOrders: string;
   ordersLoadFailed: string;
   browseCoffee: string;
