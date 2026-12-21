@@ -4,7 +4,9 @@ import { LotScore } from "@/components/trace/live-lot";
 import { LotSearch } from "@/components/trace/lot-search";
 import { formatHarvestDate, lotFarmers } from "@/components/trace/lot-utils";
 import { RidgeEdge } from "@/components/trace/ridge-edge";
-import { lots } from "@/lib/data";
+import { T } from "@/components/t";
+import { cooperative, lots, published } from "@/lib/data";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Trace a bag",
@@ -54,7 +56,21 @@ export default function TracePage() {
               grew your coffee, where, when it was harvested and how it scored.
             </p>
           </div>
-          <LotSearch codes={lots.map((l) => l.code)} tone="dark" label="Lot code from your bag" />
+          {published.lots ? (
+            <LotSearch codes={lots.map((l) => l.code)} tone="dark" label="Lot code from your bag" />
+          ) : (
+            <div className="border-l-2 border-sand pl-5">
+              <p className="type-title text-sand">
+                <T k="lotsComingTitle" />
+              </p>
+              <p className="mt-2 max-w-[52ch] text-mist-on-soil">
+                <T k="lotsComingText" />
+              </p>
+              <a href={whatsappLink(`Hello ${cooperative.shortName}, I have a question about where your coffee comes from.`)} target="_blank" rel="noopener noreferrer" className="btn btn-on-dark mt-5">
+                <T k="askOnWhatsApp" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -86,6 +102,7 @@ export default function TracePage() {
         </ol>
       </section>
 
+      {published.lots && (
       <section aria-labelledby="lots-heading" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -131,6 +148,7 @@ export default function TracePage() {
           </ul>
         </div>
       </section>
+      )}
     </div>
   );
 }

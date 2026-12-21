@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useMemo } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { useCatalog } from "@/lib/catalog-overrides";
 import { CURRENCIES } from "@/lib/currency";
@@ -14,7 +14,8 @@ function NavLinks({ pathname, labels }: { pathname: string | null; labels: strin
   const NAV = [
     { href: "/shop", label: labels[0] },
     { href: "/our-story", label: labels[1] },
-    { href: "/trace", label: labels[2] },
+    { href: "/process", label: labels[2] },
+    { href: "/trace", label: labels[3] },
   ];
   return (
     <>
@@ -97,13 +98,15 @@ function OrderPill({ className = "" }: { className?: string }) {
 export function SiteHeader() {
   const { currency, setCurrency, lang, setLang } = useStore();
   const t = getT(lang);
-  const navLabels = [t.shop, t.ourStory, t.traceABag];
+  const navLabels = [t.shop, t.ourStory, t.ourProcess, t.traceABag];
+  // Screen readers and translation tools read the page in the language shown.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   return (
-    <header className="border-b border-border bg-background print:hidden">
-      <div className="bg-brand px-4 py-1 text-center text-xs text-sand">
-        Demo version — sample products, farmers and orders for illustration only.
-      </div>
+    // Stays in view from md up, where there is room for it; on a phone the page gets the whole screen.
+    <header className="z-40 border-b border-border bg-background/95 print:hidden md:sticky md:top-0 md:backdrop-blur-sm">
       {/*
         Below md: two rows (logo + My order, then nav + currency).
         md and up: one row (logo, nav, currency, My order), so a phone held
@@ -114,6 +117,17 @@ export function SiteHeader() {
           <BrandMark className="h-9 w-9 shrink-0" />
           <BrandWordmark className="text-2xl leading-none sm:text-[1.65rem]" />
           <span className="sr-only">GREENVENTURES Coffee, home</span>
+        </Link>
+        <Link
+          href="/account"
+          prefetch={false}
+          className="order-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-sm font-semibold text-brand underline-offset-4 hover:underline md:order-4"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+          </svg>
+          <span className="max-[359px]:sr-only">{t.signIn}</span>
         </Link>
         <OrderPill className="order-2 md:order-5" />
         <div aria-hidden="true" className="order-3 basis-full md:hidden" />

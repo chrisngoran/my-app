@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { published } from "@/lib/data";
 import type { Product } from "@/lib/types";
 import { askNextRoastLink } from "@/lib/whatsapp";
 import { formatWeight } from "./catalog";
@@ -110,7 +111,7 @@ export function ProductCard({
           className="h-full w-full object-cover"
         />
         {/* The lot code, stencilled like the sacks; the product page repeats it as real text. */}
-        {rotating ? (
+        {!published.lots ? null : rotating ? (
           <span className={`type-label absolute bottom-3 left-3 rounded-md bg-sand px-2 py-1 text-brand ${L.lotTag[layout]}`}>
             Rotating lots
           </span>

@@ -75,6 +75,54 @@ const T = {
     memberFamiliesLead: "Some of the families whose coffee is in this season's lots, from the highest farm to the lowest.",
     orderFromFarms: "Order from these farms",
     orderFromFarmsCopy: "Order direct from the cooperative, delivered across Cameroon and abroad.",
+    // Process page
+    ourProcess: "Our process",
+    processHeading: "From cherry to green bean",
+    processLead: "Good coffee is made long before it is roasted. These are the four stages every lot goes through after the trees, from the day the cherries are picked to the day the green beans are bagged.",
+    processStepsLink: "See each processing stage",
+    processOrderHeading: "Taste where it all ends up",
+    stage_harvesting: "Harvesting",
+    stage_wetMill: "Wet mill",
+    stage_dryMill: "Dry mill",
+    stage_sorting: "Green bean sorting",
+    // Business
+    priceOnRequest: "Price on request",
+    askPrice: "Ask for the price",
+    meetCooperative: "Our story",
+    ourCoffee: "Our coffee",
+    coffeeOrderNote: "Ask us on WhatsApp for prices and availability. We confirm your order and the delivery fee, then you pay by MTN MoMo or Orange Money.",
+    deliveryHeading: "Delivered across Cameroon, and shipped abroad on request.",
+    offerHeading: "What we supply",
+    offerLead: "Highland Arabica from one cooperative, for homes, offices, cafés and roasters.",
+    offerRoasted: "Roasted and ready to brew, at home or at work.",
+    offerMicroLot: "Small lots kept apart from the rest, for buyers who want one distinct coffee.",
+    offerGreen: "Unroasted beans by the kilo for roasters and cafés.",
+    offerSubscription: "A regular delivery, so the office or the kitchen never runs out.",
+    seeRange: "See the range",
+    orderStripTitle: "Order on WhatsApp or by phone",
+    orderStripText: "Pay by MTN Mobile Money or Orange Money once we confirm your order.",
+    lotsComingTitle: "Lot records go online with our first traced harvest",
+    lotsComingText: "Each bag will carry a lot code and a QR code that opens its record here. Until then, ask us on WhatsApp where any coffee came from.",
+    signIn: "Sign in",
+    howHeading: "How to order",
+    howLead: "No account and no bank card needed, just your phone.",
+    how1Title: "Choose your coffee",
+    how1Text: "Browse the range, or tell us what you need: a bag for home, or green coffee by the kilo.",
+    how2Title: "Message us on WhatsApp",
+    how2Text: "We reply with the price, what is available and the delivery fee to your town.",
+    how3Title: "Pay by mobile money",
+    how3Text: "Once we confirm, pay by MTN Mobile Money or Orange Money, and we send your coffee.",
+    orderOnWhatsAppShort: "Order on WhatsApp",
+    storyMore: "Read our story",
+    footerTagline: "Highland Arabica from the Bui highlands, grown, processed and sold together by our members.",
+    footerCoffee: "Coffee",
+    footerCooperative: "Cooperative",
+    footerContact: "Contact",
+    footerPay: "We accept MTN Mobile Money and Orange Money.",
+    trackMyOrder: "Track my order",
+    myAccount: "My account",
+    ourFarmers: "Our farmers",
+    allRightsReserved: "All rights reserved.",
   },
   fr: {
     // Nav / header
@@ -148,6 +196,54 @@ const T = {
     memberFamiliesLead: "Certaines des familles dont le café se trouve dans les lots de cette saison, de la ferme la plus haute à la plus basse.",
     orderFromFarms: "Commander depuis ces fermes",
     orderFromFarmsCopy: "Commandez directement à la coopérative, livré dans tout le Cameroun et à l'étranger.",
+    // Process page
+    ourProcess: "Notre procédé",
+    processHeading: "De la cerise au café vert",
+    processLead: "Un bon café se fait bien avant la torréfaction. Voici les quatre étapes que suit chaque lot après l'arbre, du jour de la cueillette des cerises au jour où le café vert est mis en sac.",
+    processStepsLink: "Voir chaque étape du traitement",
+    processOrderHeading: "Goûtez le résultat",
+    stage_harvesting: "Récolte",
+    stage_wetMill: "Voie humide",
+    stage_dryMill: "Voie sèche",
+    stage_sorting: "Tri du café vert",
+    // Business
+    priceOnRequest: "Prix sur demande",
+    askPrice: "Demander le prix",
+    meetCooperative: "Notre histoire",
+    ourCoffee: "Notre café",
+    coffeeOrderNote: "Demandez-nous les prix et la disponibilité sur WhatsApp. Nous confirmons votre commande et les frais de livraison, puis vous payez par MTN MoMo ou Orange Money.",
+    deliveryHeading: "Livré dans tout le Cameroun, et expédié à l'étranger sur demande.",
+    offerHeading: "Ce que nous proposons",
+    offerLead: "De l'Arabica des hautes terres, d'une seule coopérative, pour les foyers, les bureaux, les cafés et les torréfacteurs.",
+    offerRoasted: "Torréfié et prêt à infuser, à la maison ou au travail.",
+    offerMicroLot: "De petits lots gardés à part, pour qui cherche un café bien distinct.",
+    offerGreen: "Des grains non torréfiés au kilo pour les torréfacteurs et les cafés.",
+    offerSubscription: "Une livraison régulière, pour que le bureau ou la cuisine ne manque jamais de café.",
+    seeRange: "Voir la gamme",
+    orderStripTitle: "Commandez sur WhatsApp ou par téléphone",
+    orderStripText: "Payez par MTN Mobile Money ou Orange Money une fois votre commande confirmée.",
+    lotsComingTitle: "Les fiches de lot seront en ligne dès notre première récolte tracée",
+    lotsComingText: "Chaque sac portera un code de lot et un code QR qui ouvre sa fiche ici. D'ici là, demandez-nous sur WhatsApp d'où vient chaque café.",
+    signIn: "Se connecter",
+    howHeading: "Comment commander",
+    howLead: "Ni compte ni carte bancaire, juste votre téléphone.",
+    how1Title: "Choisissez votre café",
+    how1Text: "Parcourez la gamme, ou dites-nous ce qu'il vous faut : un sachet pour la maison, ou du café vert au kilo.",
+    how2Title: "Écrivez-nous sur WhatsApp",
+    how2Text: "Nous répondons avec le prix, la disponibilité et les frais de livraison jusqu'à votre ville.",
+    how3Title: "Payez par mobile money",
+    how3Text: "Une fois la commande confirmée, payez par MTN Mobile Money ou Orange Money, et nous expédions votre café.",
+    orderOnWhatsAppShort: "Commander sur WhatsApp",
+    storyMore: "Lire notre histoire",
+    footerTagline: "De l'Arabica des hautes terres du Bui, cultivé, transformé et vendu ensemble par nos membres.",
+    footerCoffee: "Café",
+    footerCooperative: "Coopérative",
+    footerContact: "Contact",
+    footerPay: "Nous acceptons MTN Mobile Money et Orange Money.",
+    trackMyOrder: "Suivre ma commande",
+    myAccount: "Mon compte",
+    ourFarmers: "Nos agriculteurs",
+    allRightsReserved: "Tous droits réservés.",
   },
 } as const;
 
@@ -222,6 +318,53 @@ export interface Translations {
   memberFamiliesLead: string;
   orderFromFarms: string;
   orderFromFarmsCopy: string;
+  // Process page
+  ourProcess: string;
+  processHeading: string;
+  processLead: string;
+  processStepsLink: string;
+  processOrderHeading: string;
+  stage_harvesting: string;
+  stage_wetMill: string;
+  stage_dryMill: string;
+  stage_sorting: string;
+  priceOnRequest: string;
+  askPrice: string;
+  meetCooperative: string;
+  ourCoffee: string;
+  coffeeOrderNote: string;
+  deliveryHeading: string;
+  offerHeading: string;
+  offerLead: string;
+  offerRoasted: string;
+  offerMicroLot: string;
+  offerGreen: string;
+  offerSubscription: string;
+  seeRange: string;
+  orderStripTitle: string;
+  orderStripText: string;
+  lotsComingTitle: string;
+  lotsComingText: string;
+  signIn: string;
+  howHeading: string;
+  howLead: string;
+  how1Title: string;
+  how1Text: string;
+  how2Title: string;
+  how2Text: string;
+  how3Title: string;
+  how3Text: string;
+  orderOnWhatsAppShort: string;
+  storyMore: string;
+  footerTagline: string;
+  footerCoffee: string;
+  footerCooperative: string;
+  footerContact: string;
+  footerPay: string;
+  trackMyOrder: string;
+  myAccount: string;
+  ourFarmers: string;
+  allRightsReserved: string;
 }
 
 export function getT(lang: Lang): Translations {

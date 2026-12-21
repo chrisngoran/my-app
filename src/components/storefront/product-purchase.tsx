@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Price } from "@/components/price";
 import { useStore } from "@/components/store-provider";
-import { useProductView } from "@/lib/catalog-overrides";
+import { usePriceShown, useProductView } from "@/lib/catalog-overrides";
 import { getT } from "@/lib/i18n";
-import { askNextRoastLink } from "@/lib/whatsapp";
+import { askNextRoastLink, askPriceLink } from "@/lib/whatsapp";
 import { AddToCartButton } from "./add-to-cart-button";
 import { QuantityStepper } from "./quantity-stepper";
 
@@ -42,6 +42,7 @@ export function ProductPurchase({
   const soldOut = stock <= 0 || hidden;
   // Once something is added on this page, keep a route to the order list in view.
   const [addedHere, setAddedHere] = useState(false);
+  const priceShown = usePriceShown(slug);
 
   if (hidden) {
     return (
@@ -51,6 +52,20 @@ export function ProductPurchase({
         <a href={askNextRoastLink()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-3">
           <WhatsAppGlyph />
           {t.askOnWhatsApp}
+        </a>
+      </div>
+    );
+  }
+
+  // No real price yet: the cooperative quotes it and confirms availability on WhatsApp.
+  if (!priceShown) {
+    return (
+      <div className="border-y border-border py-5">
+        <p className="type-data text-[1.75rem] text-brand">{t.priceOnRequest}</p>
+        <p className="mt-1 text-sm text-muted">{t.coffeeOrderNote}</p>
+        <a href={askPriceLink(name)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-lg mt-4 w-full">
+          <WhatsAppGlyph />
+          {t.askPrice}
         </a>
       </div>
     );

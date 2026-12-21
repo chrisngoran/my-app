@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products, farmers } from "@/lib/data";
+import { products, farmers, published } from "@/lib/data";
 import { siteUrl } from "@/lib/qr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, priority: 1.0, changeFrequency: "weekly" },
     { url: `${base}/shop`, priority: 0.9, changeFrequency: "weekly" },
     { url: `${base}/our-story`, priority: 0.7, changeFrequency: "monthly" },
+    { url: `${base}/process`, priority: 0.6, changeFrequency: "monthly" },
     { url: `${base}/farmers`, priority: 0.6, changeFrequency: "monthly" },
     { url: `${base}/trace`, priority: 0.5, changeFrequency: "monthly" },
   ];
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
   }));
 
-  const farmerPages: MetadataRoute.Sitemap = farmers.map((f) => ({
+  const farmerPages: MetadataRoute.Sitemap = (published.farmers ? farmers : []).map((f) => ({
     url: `${base}/farmers/${f.id}`,
     priority: 0.5,
     changeFrequency: "monthly" as const,

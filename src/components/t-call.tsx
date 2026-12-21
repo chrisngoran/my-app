@@ -8,9 +8,8 @@ type FnKeys = {
 }[keyof Translations];
 
 /** Render a translated string from a function key, e.g. <TCall k="fromHarvestYear" args={[2025]} /> */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function TCall({ k, args }: { k: FnKeys; args: any[] }) {
+export function TCall({ k, args }: { k: FnKeys; args: (string | number | boolean)[] }) {
   const { lang } = useStore();
-  const fn = getT(lang)[k] as (...a: any[]) => string;
+  const fn = getT(lang)[k] as (...a: (string | number | boolean)[]) => string;
   return <>{fn(...args)}</>;
 }

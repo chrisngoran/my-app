@@ -18,7 +18,7 @@ import { FarmerStory, LotGauge, LotNotes, LotScoreWithGrade } from "@/components
 import { LotProducts } from "@/components/trace/lot-products";
 import { LotQrCode } from "@/components/trace/qr-code";
 import { RidgeEdge } from "@/components/trace/ridge-edge";
-import { farmerPayments, getLot, lots } from "@/lib/data";
+import { farmerPayments, getLot, lots, published } from "@/lib/data";
 import { traceUrl } from "@/lib/qr";
 import type { ProcessingMethod } from "@/lib/types";
 
@@ -32,7 +32,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const { code } = await params;
-  const lot = getLot(normaliseLotCode(safeDecode(code)));
+  const lot = (published.lots ? getLot(normaliseLotCode(safeDecode(code))) : undefined);
   if (!lot) return { title: "Lot not found" };
   const names = lotFarmers(lot).map((f) => f.name).join(", ");
   return {
@@ -82,7 +82,7 @@ function JourneyStep({
 export default async function LotProvenancePage({ params }: { params: Promise<{ code: string }> }) {
   const { code: rawCode } = await params;
   const decoded = safeDecode(rawCode);
-  const lot = getLot(normaliseLotCode(decoded));
+  const lot = published.lots ? getLot(normaliseLotCode(decoded)) : undefined;
   if (!lot) notFound();
   if (lot.code !== decoded) redirect(`/trace/${lot.code}`);
 

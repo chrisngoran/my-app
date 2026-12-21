@@ -29,7 +29,7 @@ import {
   type LotOverride,
   type ProductOverride,
 } from "./catalog-clean";
-import { farmers as baseFarmers, lots as baseLots, products as baseProducts } from "./data";
+import { farmers as baseFarmers, lots as baseLots, products as baseProducts, published } from "./data";
 import type { Product } from "./types";
 
 export type { CatalogOverrides, CatalogProduct, FarmerOverride, LotOverride, ProductOverride } from "./catalog-clean";
@@ -226,6 +226,18 @@ export function useProductView(slug: string) {
     const base = baseProducts.find((p) => p.slug === slug);
     return base ? applyProductOverride(base, overrides.products[slug]) : listings.find((l) => l.slug === slug);
   }, [overrides, listings, slug]);
+}
+
+/**
+ * Whether a real price can be shown for this product: prices are published,
+ * staff set this product's price in the shared admin, or it is a farmer's
+ * approved marketplace listing. Otherwise the site says "Price on request".
+ */
+export function usePriceShown(slug: string) {
+  const { overrides, listings, mode } = useCatalogOverrides();
+  if (published.prices) return true;
+  if (!baseProducts.some((p) => p.slug === slug)) return listings.some((l) => l.slug === slug);
+  return mode === "shared" && typeof overrides.products[slug]?.priceXaf === "number";
 }
 
 export function useLotView(code: string) {
