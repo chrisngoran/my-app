@@ -44,14 +44,14 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
     const canSignIn = hasDatabase() && googleClientConfigured();
     return (
       <>
-        <header className="on-dark max-w-2xl text-white">
+        <header className="anim-lift on-dark max-w-2xl text-white">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-soft"><T k="myAccount" /></p>
           <h1 className="type-h1 mt-2 text-white"><T k="accountWelcome" /></h1>
           <p className="type-lead mt-3 text-white/85"><T k="accountLead" /></p>
         </header>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
-          <section aria-labelledby="signin-heading" className="overflow-hidden rounded-3xl border border-border bg-surface shadow-float">
+          <section aria-labelledby="signin-heading" className="anim-lift card-hover overflow-hidden rounded-3xl border border-border bg-surface shadow-float" style={{ animationDelay: "80ms" }}>
             <div className="relative h-40 sm:h-52">
               <Image
                 src={cherries}
@@ -59,7 +59,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
                 sizes="(min-width: 1024px) 560px, 100vw"
                 placeholder="blur"
                 priority
-                className="absolute inset-0 h-full w-full object-cover"
+                className="card-photo absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <p className="absolute inset-x-5 bottom-3 text-sm font-semibold text-white">
@@ -109,7 +109,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
           </section>
 
           <div className="grid gap-6">
-            <section aria-labelledby="guest-heading" className="rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-8">
+            <section aria-labelledby="guest-heading" className="anim-lift card-hover rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-8" style={{ animationDelay: "160ms" }}>
               <h2 id="guest-heading" className="type-title text-brand"><T k="accountGuestTitle" /></h2>
               <p className="mt-2 text-sm text-muted"><T k="trackLead" /></p>
               <form action="/track" className="mt-5 flex gap-2">
@@ -121,20 +121,20 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
                     autoCapitalize="characters"
                     autoComplete="off"
                     spellCheck={false}
-                    className="block min-h-12 w-full rounded-lg border border-field-border bg-surface px-3 text-base uppercase tracking-wide text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+                    className="block min-h-12 w-full rounded-lg border border-field-border bg-surface px-3 text-base uppercase tracking-wide text-foreground transition-shadow focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
                   />
                 </label>
-                <button type="submit" className="btn btn-primary">
+                <button type="submit" className="btn btn-primary btn-lg">
                   <T k="trackAction" />
                 </button>
               </form>
             </section>
 
-            <section className="rounded-3xl bg-accent-soft p-6 sm:p-8">
+            <section className="anim-lift rounded-3xl bg-accent-soft p-6 sm:p-8" style={{ animationDelay: "240ms" }}>
               <p className="font-semibold text-brand"><T k="accountHelp" /></p>
               <a
                 href={whatsappLink("Hello GREENVENTURES, I have a question about my order.")}
-                className="mt-2 inline-flex font-semibold text-accent underline underline-offset-[3px]"
+                className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-white"
               >
                 <T k="accountHelpAction" />
               </a>
