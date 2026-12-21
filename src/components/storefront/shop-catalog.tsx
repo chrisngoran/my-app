@@ -8,6 +8,7 @@ import { getT } from "@/lib/i18n";
 import type { Product, ProductCategory } from "@/lib/types";
 import { askNextRoastLink } from "@/lib/whatsapp";
 import { CATEGORIES, isCategory } from "./catalog";
+import { T } from "@/components/t";
 
 /** Server-rendered product cards, by slug. The catalogue only filters and orders them. */
 export type CardsBySlug = Record<string, React.ReactNode>;
@@ -93,11 +94,11 @@ export function ShopCatalog({ products: all, cards }: { products: Product[]; car
           <div className="mt-4 flex flex-wrap gap-3">
             {active ? (
               <button type="button" onClick={() => select(null)} className="btn btn-secondary">
-                Show all coffee
+                <T k="showAllCoffee" />
               </button>
             ) : (
               <a href={askNextRoastLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-                Ask on WhatsApp
+                <T k="askOnWhatsApp" />
               </a>
             )}
           </div>

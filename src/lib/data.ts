@@ -9,7 +9,7 @@ export const cooperative = {
   phone: "+237 681 13 99 79",
   /** WhatsApp number in international format without + or spaces. Calls go to the same number. */
   whatsapp: "237681139979",
-  email: "contact@greenventure.example",
+  email: "greenventures31@yahoo.com",
   /** The cooperative's Facebook page address. Empty hides the "Follow us" links until there is one. */
   facebook: "",
   story:

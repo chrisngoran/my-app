@@ -10,6 +10,7 @@ import { getT } from "@/lib/i18n";
 import { askNextRoastLink, askPriceLink } from "@/lib/whatsapp";
 import { AddToCartButton } from "./add-to-cart-button";
 import { QuantityStepper } from "./quantity-stepper";
+import { T } from "@/components/t";
 
 /** Price, quantity and ordering. The props are the defaults; admin edits saved in this browser win. */
 export function ProductPurchase({
@@ -47,8 +48,8 @@ export function ProductPurchase({
   if (hidden) {
     return (
       <div className="border-y border-border py-4">
-        <p className="font-semibold text-brand">This coffee is not on sale at the moment.</p>
-        <p className="mt-1 text-sm text-muted">Browse the shop for coffee available now, or ask us on WhatsApp when it will be back.</p>
+        <p className="font-semibold text-brand"><T k="notOnSale" /></p>
+        <p className="mt-1 text-sm text-muted"><T k="notOnSaleLead" /></p>
         <a href={askNextRoastLink()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-3">
           <WhatsAppGlyph />
           {t.askOnWhatsApp}

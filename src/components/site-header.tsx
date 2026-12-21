@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo } from "react";
 import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { useCatalog } from "@/lib/catalog-overrides";
+import { published } from "@/lib/data";
 import { CURRENCIES } from "@/lib/currency";
 import { getT } from "@/lib/i18n";
 import type { Currency } from "@/lib/types";
@@ -73,6 +74,8 @@ function OrderPill({ className = "" }: { className?: string }) {
   const { count: itemCount, loaded } = useOrderableCount();
   const { adds, lang } = useStore();
   const t = getT(lang);
+  // While prices are on request, people order on WhatsApp, so an empty order list is only clutter.
+  if (!published.prices && itemCount === 0) return null;
 
   return (
     <Link
@@ -121,13 +124,13 @@ export function SiteHeader() {
         <Link
           href="/account"
           prefetch={false}
-          className="order-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-sm font-semibold text-brand underline-offset-4 hover:underline md:order-4"
+          className="order-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-1 text-sm font-semibold text-brand underline-offset-4 hover:underline md:order-4"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
           </svg>
-          <span className="max-[359px]:sr-only">{t.signIn}</span>
+          <span className="max-md:sr-only">{t.signIn}</span>
         </Link>
         <OrderPill className="order-2 md:order-5" />
         <div aria-hidden="true" className="order-3 basis-full md:hidden" />

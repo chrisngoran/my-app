@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import Link from "next/link";
 import { published } from "@/lib/data";
 import type { Product } from "@/lib/types";
@@ -113,7 +114,7 @@ export function ProductCard({
         {/* The lot code, stencilled like the sacks; the product page repeats it as real text. */}
         {!published.lots ? null : rotating ? (
           <span className={`type-label absolute bottom-3 left-3 rounded-md bg-sand px-2 py-1 text-brand ${L.lotTag[layout]}`}>
-            Rotating lots
+            <T k="rotateLots" />
           </span>
         ) : (
           <span
@@ -161,13 +162,13 @@ export function ProductCard({
 export function NoCoffeeOnSale() {
   return (
     <div className="mt-6 rounded-2xl border border-dashed border-field-border p-6">
-      <p className="text-foreground">No coffee on sale here right now. Ask us on WhatsApp about the next roast, or browse the whole shop.</p>
+      <p className="text-foreground"><T k="noCoffeeHere" /></p>
       <div className="mt-4 flex flex-wrap gap-3">
         <a href={askNextRoastLink()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
-          Ask on WhatsApp
+          <T k="askOnWhatsApp" />
         </a>
         <Link href="/shop" className="btn btn-secondary">
-          Browse the shop
+          <T k="browseShop" />
         </Link>
       </div>
     </div>
