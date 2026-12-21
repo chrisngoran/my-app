@@ -23,10 +23,13 @@ const SIGNIN_ERRORS: Record<string, string> = {
 
 export default function AccountPage({ searchParams }: { searchParams: Promise<{ signin?: string }> }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12">
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-3xl bg-border/40 motion-reduce:animate-none" />}>
-        <Account searchParams={searchParams} />
-      </Suspense>
+    <div className="relative">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-56 bg-accent sm:h-72" />
+      <div className="relative mx-auto w-full max-w-5xl px-4 pb-12 pt-6 sm:pt-12">
+        <Suspense fallback={<div className="h-80 animate-pulse rounded-3xl bg-border/40 motion-reduce:animate-none" />}>
+          <Account searchParams={searchParams} />
+        </Suspense>
+      </div>
     </div>
   );
 }
@@ -61,7 +64,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
           <ul className="mt-6 space-y-3">
             {(["accountPerk1", "accountPerk2", "accountPerk3"] as const).map((k) => (
               <li key={k} className="flex items-start gap-3">
-                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -87,7 +90,16 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
               <p className="mt-3 text-center text-xs text-muted"><T k="accountPrivacy" /></p>
             </>
           ) : (
-            <p className="mt-7 rounded-lg bg-background px-4 py-3 text-sm text-muted"><T k="accountsOff" /></p>
+            <>
+              <span
+                aria-disabled="true"
+                className="mt-7 flex min-h-14 w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-field-border bg-white px-5 text-base font-semibold text-[#1f1f1f] opacity-50"
+              >
+                <GoogleMark />
+                <T k="continueWithGoogle" />
+              </span>
+              <p className="mt-3 text-center text-xs text-muted"><T k="accountsOff" /></p>
+            </>
           )}
           <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted"><T k="accountNoSignIn" /></p>
@@ -110,7 +122,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-10">
       <h1 className="type-h2 text-brand"><T k="myAccount" /></h1>
       <p className="mt-2 text-muted [overflow-wrap:anywhere]">
         Signed in as {customer.name ? `${customer.name} (${customer.email})` : customer.email}.
