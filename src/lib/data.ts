@@ -16,6 +16,19 @@ export const cooperative = {
     "GREENVENTURES brings together family coffee farmers across the Bui highlands, where Arabica grows between 1,600 and 2,000 metres on volcanic soil. We collect, process and sell our members' coffee together, so every farmer gets a fair price and every cup can be traced back to the hillside it came from.",
 };
 
+/**
+ * What the public website may show from this file. The farmers, lots, prices
+ * and stock below are still sample records, so the storefront keeps them out
+ * of sight until each is replaced with the cooperative's real records. Switch
+ * a flag to true once its records are real.
+ * - prices: product prices, stock counts and the delivery fee. Off: "Price on
+ *   request" with a WhatsApp button. A price staff set in the shared admin
+ *   (database connected) still shows.
+ * - farmers: farmer names, villages, altitudes and stories.
+ * - lots: lot codes, harvest dates, cupping scores and lot records (/trace).
+ */
+export const published: { prices: boolean; farmers: boolean; lots: boolean } = { prices: false, farmers: false, lots: false };
+
 export const farmers: Farmer[] = [
   {
     id: "F001",
@@ -145,7 +158,7 @@ export const products: Product[] = [
     lotCode: "GV-2026-014",
     roast: "Light",
     cuppingNotes: ["Strawberry", "Jasmine", "Cocoa nib"],
-    description: "A single-farm natural from Delphine Berinyuy's plot at 1,900 m. Limited quantity.",
+    description: "A natural-process micro-lot from a single farm, kept apart from the rest. Limited quantity.",
     stock: 24,
     image: "/products/micro-lot.jpg",
   },
@@ -170,7 +183,7 @@ export const products: Product[] = [
     weightGrams: 1000,
     lotCode: "GV-2026-011",
     cuppingNotes: ["Citrus", "Caramel", "Clean finish"],
-    description: "Unroasted Grade 1 washed Arabica for home roasters and cafés. Larger quantities on request.",
+    description: "Unroasted washed Arabica for home roasters and cafés. Larger quantities on request.",
     stock: 300,
     image: "/products/green.jpg",
   },

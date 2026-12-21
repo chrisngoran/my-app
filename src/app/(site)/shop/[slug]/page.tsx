@@ -14,7 +14,7 @@ import { isRotating, ProductGrid } from "@/components/storefront/product-card";
 import { ProductReviews } from "@/components/reviews/product-reviews";
 import { ShareLinks } from "@/components/share-links";
 import { ProductPurchase } from "@/components/storefront/product-purchase";
-import { getFarmer, getLot, getProduct, products } from "@/lib/data";
+import { getFarmer, getLot, getProduct, products, published } from "@/lib/data";
 
 // Unknown slugs must wait for the full render so notFound() returns a real 404
 // instead of a streamed soft 404 with status 200.
@@ -51,8 +51,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   // A subscription is filled from rotating lots, so it shows no single lot record.
   const rotating = isRotating(product);
-  const lot = rotating ? undefined : getLot(product.lotCode);
-  const growers = lot ? lot.farmerIds.flatMap((id) => getFarmer(id) ?? []) : [];
+  const lot = rotating || !published.lots ? undefined : getLot(product.lotCode);
+  const growers = lot && published.farmers ? lot.farmerIds.flatMap((id) => getFarmer(id) ?? []) : [];
   const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   // The lot tag carries processing, variety, altitude, harvest and score; these are the bag's own facts.
@@ -71,14 +71,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     name: product.name,
     description: product.description,
     image: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}${product.image}`,
-    brand: { "@type": "Brand", name: "Green Venture Cooperative Coffee" },
-    offers: {
+    brand: { "@type": "Brand", name: "GREENVENTURES" },
+    // Only real prices go into search results.
+    offers: published.prices ? {
       "@type": "Offer",
       priceCurrency: "XAF",
       price: product.priceXaf,
       availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: "Green Venture Cooperative Coffee" },
-    },
+      seller: { "@type": "Organization", name: "GREENVENTURES Cooperative Society Ltd" },
+    } : undefined,
   };
 
   return (
@@ -121,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             className="aspect-[4/3] h-auto w-full object-cover"
           />
           {/* The bag's lot code, tagged on the image at every width, as on the shop cards. */}
-          {rotating ? (
+          {!published.lots ? null : rotating ? (
             <span aria-hidden="true" className="type-label absolute bottom-4 left-4 rounded-md bg-sand px-2.5 py-1.5 text-brand">
               <T k="rotateLots" />
             </span>
@@ -166,7 +167,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           {lot && <LotTag lot={lot} growers={growers} className="mt-8" />}
-          {rotating && (
+          {rotating && published.lots && (
             <p className="mt-8 max-w-[60ch] border-y border-border py-4 text-foreground">
               Each month&apos;s bags come from the freshest lots we have. Every bag carries its own lot code, so you can trace
               it to the farms that grew it.

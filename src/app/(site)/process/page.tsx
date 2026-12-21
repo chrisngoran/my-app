@@ -38,16 +38,17 @@ export default function ProcessPage() {
         </div>
         {/* Jump links to each stage, as icons with their names. */}
         <nav aria-label="Processing stages" className="mt-8">
-          <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <ol className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-[repeat(4,minmax(0,1fr))]">
             {STAGES.map((s, i) => (
-              <li key={s.id}>
+              <li key={s.id} className="bg-surface">
                 <a
                   href={`#${s.id}`}
-                  className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-surface px-3 py-3 text-brand hover:border-brand"
+                  className="flex h-full min-h-11 flex-col gap-3 p-4 text-brand pointer-fine:hover:bg-accent-soft"
                 >
-                  <StageIcon id={s.id} className="h-8 w-8 shrink-0 text-accent" />
-                  <span className="text-sm font-semibold leading-tight">
-                    <span className="tabular">{i + 1}.</span> <T k={`stage_${s.key}`} />
+                  <StageIcon id={s.id} className="h-9 w-9 shrink-0 text-accent" />
+                  <span className="font-semibold leading-tight">
+                    <span className="type-data tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>{" "}
+                    <T k={`stage_${s.key}`} />
                   </span>
                 </a>
               </li>

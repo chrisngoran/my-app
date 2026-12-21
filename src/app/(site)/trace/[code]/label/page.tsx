@@ -15,7 +15,7 @@ import {
   safeDecode,
 } from "@/components/trace/lot-utils";
 import { LotQrCode } from "@/components/trace/qr-code";
-import { cooperative, getLot, lots } from "@/lib/data";
+import { cooperative, getLot, lots, published } from "@/lib/data";
 import { siteUrl } from "@/lib/qr";
 
 // Unknown params must wait for the full render so notFound() and redirect()
@@ -28,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const { code } = await params;
-  const lot = getLot(normaliseLotCode(safeDecode(code)));
+  const lot = (published.lots ? getLot(normaliseLotCode(safeDecode(code))) : undefined);
   return {
     title: lot ? `Bag label · ${lot.code}` : "Lot not found",
     robots: { index: false },
@@ -72,7 +72,7 @@ const LABEL_CSS = `
 export default async function LotLabelPage({ params }: { params: Promise<{ code: string }> }) {
   const { code: rawCode } = await params;
   const decoded = safeDecode(rawCode);
-  const lot = getLot(normaliseLotCode(decoded));
+  const lot = published.lots ? getLot(normaliseLotCode(decoded)) : undefined;
   if (!lot) notFound();
   if (lot.code !== decoded) redirect(`/trace/${lot.code}/label`);
 

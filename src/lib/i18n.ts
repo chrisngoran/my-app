@@ -85,6 +85,24 @@ const T = {
     stage_wetMill: "Wet mill",
     stage_dryMill: "Dry mill",
     stage_sorting: "Green bean sorting",
+    // Business
+    priceOnRequest: "Price on request",
+    askPrice: "Ask for the price",
+    meetCooperative: "Our story",
+    ourCoffee: "Our coffee",
+    coffeeOrderNote: "Ask us on WhatsApp for prices and availability. We confirm your order and the delivery fee, then you pay by MTN MoMo or Orange Money.",
+    deliveryHeading: "Delivered across Cameroon, and shipped abroad on request.",
+    offerHeading: "What we supply",
+    offerLead: "Highland Arabica from one cooperative, for homes, offices, cafés and roasters.",
+    offerRoasted: "Roasted and ready to brew, at home or at work.",
+    offerMicroLot: "Small lots kept apart from the rest, for buyers who want one distinct coffee.",
+    offerGreen: "Unroasted beans by the kilo for roasters and cafés.",
+    offerSubscription: "A regular delivery, so the office or the kitchen never runs out.",
+    seeRange: "See the range",
+    orderStripTitle: "Order on WhatsApp or by phone",
+    orderStripText: "Pay by MTN Mobile Money or Orange Money once we confirm your order.",
+    lotsComingTitle: "Lot records go online with our first traced harvest",
+    lotsComingText: "Each bag will carry a lot code and a QR code that opens its record here. Until then, ask us on WhatsApp where any coffee came from.",
   },
   fr: {
     // Nav / header
@@ -168,6 +186,24 @@ const T = {
     stage_wetMill: "Voie humide",
     stage_dryMill: "Voie sèche",
     stage_sorting: "Tri du café vert",
+    // Business
+    priceOnRequest: "Prix sur demande",
+    askPrice: "Demander le prix",
+    meetCooperative: "Notre histoire",
+    ourCoffee: "Notre café",
+    coffeeOrderNote: "Demandez-nous les prix et la disponibilité sur WhatsApp. Nous confirmons votre commande et les frais de livraison, puis vous payez par MTN MoMo ou Orange Money.",
+    deliveryHeading: "Livré dans tout le Cameroun, et expédié à l'étranger sur demande.",
+    offerHeading: "Ce que nous proposons",
+    offerLead: "De l'Arabica des hautes terres, d'une seule coopérative, pour les foyers, les bureaux, les cafés et les torréfacteurs.",
+    offerRoasted: "Torréfié et prêt à infuser, à la maison ou au travail.",
+    offerMicroLot: "De petits lots gardés à part, pour qui cherche un café bien distinct.",
+    offerGreen: "Des grains non torréfiés au kilo pour les torréfacteurs et les cafés.",
+    offerSubscription: "Une livraison régulière, pour que le bureau ou la cuisine ne manque jamais de café.",
+    seeRange: "Voir la gamme",
+    orderStripTitle: "Commandez sur WhatsApp ou par téléphone",
+    orderStripText: "Payez par MTN Mobile Money ou Orange Money une fois votre commande confirmée.",
+    lotsComingTitle: "Les fiches de lot seront en ligne dès notre première récolte tracée",
+    lotsComingText: "Chaque sac portera un code de lot et un code QR qui ouvre sa fiche ici. D'ici là, demandez-nous sur WhatsApp d'où vient chaque café.",
   },
 } as const;
 
@@ -252,6 +288,23 @@ export interface Translations {
   stage_wetMill: string;
   stage_dryMill: string;
   stage_sorting: string;
+  priceOnRequest: string;
+  askPrice: string;
+  meetCooperative: string;
+  ourCoffee: string;
+  coffeeOrderNote: string;
+  deliveryHeading: string;
+  offerHeading: string;
+  offerLead: string;
+  offerRoasted: string;
+  offerMicroLot: string;
+  offerGreen: string;
+  offerSubscription: string;
+  seeRange: string;
+  orderStripTitle: string;
+  orderStripText: string;
+  lotsComingTitle: string;
+  lotsComingText: string;
 }
 
 export function getT(lang: Lang): Translations {

@@ -6,7 +6,7 @@ import millHuller from "@/assets/story/mill-huller.jpg";
 import millLine from "@/assets/story/mill-line.jpg";
 import { T } from "@/components/t";
 import { LiveFarmerStory } from "@/components/storefront/live-catalog";
-import { cooperative, farmers, lots } from "@/lib/data";
+import { cooperative, farmers, lots, published } from "@/lib/data";
 import { ridgeHeightPct } from "@/lib/ridge";
 import type { Farmer } from "@/lib/types";
 
@@ -196,6 +196,7 @@ export default function OurStoryPage() {
         </Link>
       </section>
 
+      {published.farmers && (
       <section aria-labelledby="farmers-heading" className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
         <div className="max-w-2xl">
           <h2 id="farmers-heading" className="type-h2 text-brand">
@@ -264,8 +265,8 @@ export default function OurStoryPage() {
             })}
           </ul>
         </div>
-        <p className="mt-6 text-xs text-muted">Farmer names and stories on this demo are illustrative.</p>
       </section>
+      )}
 
       {/* Ends on mist, so it does not run into the footer's soil as one oversized band. */}
       <section aria-labelledby="support-heading" className="mx-auto max-w-6xl px-4 pb-4 pt-2">

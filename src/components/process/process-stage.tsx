@@ -22,15 +22,15 @@ export function ProcessStage({ id, index, children }: { id: StageId; index: numb
     <section
       id={id}
       aria-labelledby={headingId}
-      className="scroll-mt-6 border-t border-border py-10 sm:py-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12"
+      className="scroll-mt-6 md:scroll-mt-24 border-t border-border py-10 sm:py-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12"
     >
       <div className={index % 2 === 1 ? "lg:order-2" : undefined}>
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="type-data flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-background text-brand"
+            className="type-data flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-sand"
           >
-            {index + 1}
+            {String(index + 1).padStart(2, "0")}
           </span>
           <StageIcon id={id} className="h-10 w-10 shrink-0 text-accent" />
         </div>
@@ -46,7 +46,7 @@ export function ProcessStage({ id, index, children }: { id: StageId; index: numb
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-[60ch] rounded-lg bg-accent-soft px-4 py-3 text-foreground">{stage.why}</p>
+        <p className="mt-6 max-w-[60ch] rounded-r-lg border-l-4 border-accent bg-accent-soft px-4 py-3 text-foreground">{stage.why}</p>
       </div>
       {media && <div className={`mt-8 lg:mt-0 lg:self-center ${index % 2 === 1 ? "lg:order-1" : ""}`}>{media}</div>}
     </section>

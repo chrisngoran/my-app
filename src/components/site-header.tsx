@@ -101,10 +101,8 @@ export function SiteHeader() {
   const navLabels = [t.shop, t.ourStory, t.ourProcess, t.traceABag];
 
   return (
-    <header className="border-b border-border bg-background print:hidden">
-      <div className="bg-brand px-4 py-1 text-center text-xs text-sand">
-        Demo version — sample products, farmers and orders for illustration only.
-      </div>
+    // Stays in view from md up, where there is room for it; on a phone the page gets the whole screen.
+    <header className="z-40 border-b border-border bg-background/95 print:hidden md:sticky md:top-0 md:backdrop-blur-sm">
       {/*
         Below md: two rows (logo + My order, then nav + currency).
         md and up: one row (logo, nav, currency, My order), so a phone held

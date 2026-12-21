@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products, farmers } from "@/lib/data";
+import { products, farmers, published } from "@/lib/data";
 import { siteUrl } from "@/lib/qr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
   }));
 
-  const farmerPages: MetadataRoute.Sitemap = farmers.map((f) => ({
+  const farmerPages: MetadataRoute.Sitemap = (published.farmers ? farmers : []).map((f) => ({
     url: `${base}/farmers/${f.id}`,
     priority: 0.5,
     changeFrequency: "monthly" as const,

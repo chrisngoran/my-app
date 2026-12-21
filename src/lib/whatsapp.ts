@@ -13,3 +13,8 @@ export function phoneLink() {
 export function askNextRoastLink() {
   return whatsappLink(`Hello ${cooperative.shortName}, when is the next roast?`);
 }
+
+/** Asks the cooperative for the price of one product. */
+export function askPriceLink(productName: string) {
+  return whatsappLink(`Hello ${cooperative.shortName}, what is the price of "${productName}", and is it available?`);
+}
