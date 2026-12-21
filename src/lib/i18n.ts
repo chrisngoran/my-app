@@ -103,6 +103,26 @@ const T = {
     orderStripText: "Pay by MTN Mobile Money or Orange Money once we confirm your order.",
     lotsComingTitle: "Lot records go online with our first traced harvest",
     lotsComingText: "Each bag will carry a lot code and a QR code that opens its record here. Until then, ask us on WhatsApp where any coffee came from.",
+    signIn: "Sign in",
+    howHeading: "How to order",
+    howLead: "No account and no bank card needed, just your phone.",
+    how1Title: "Choose your coffee",
+    how1Text: "Browse the range, or tell us what you need: a bag for home, or green coffee by the kilo.",
+    how2Title: "Message us on WhatsApp",
+    how2Text: "We reply with the price, what is available and the delivery fee to your town.",
+    how3Title: "Pay by mobile money",
+    how3Text: "Once we confirm, pay by MTN Mobile Money or Orange Money, and we send your coffee.",
+    orderOnWhatsAppShort: "Order on WhatsApp",
+    storyMore: "Read our story",
+    footerTagline: "Highland Arabica from the Bui highlands, grown, processed and sold together by our members.",
+    footerCoffee: "Coffee",
+    footerCooperative: "Cooperative",
+    footerContact: "Contact",
+    footerPay: "We accept MTN Mobile Money and Orange Money.",
+    trackMyOrder: "Track my order",
+    myAccount: "My account",
+    ourFarmers: "Our farmers",
+    allRightsReserved: "All rights reserved.",
   },
   fr: {
     // Nav / header
@@ -204,6 +224,26 @@ const T = {
     orderStripText: "Payez par MTN Mobile Money ou Orange Money une fois votre commande confirmée.",
     lotsComingTitle: "Les fiches de lot seront en ligne dès notre première récolte tracée",
     lotsComingText: "Chaque sac portera un code de lot et un code QR qui ouvre sa fiche ici. D'ici là, demandez-nous sur WhatsApp d'où vient chaque café.",
+    signIn: "Se connecter",
+    howHeading: "Comment commander",
+    howLead: "Ni compte ni carte bancaire, juste votre téléphone.",
+    how1Title: "Choisissez votre café",
+    how1Text: "Parcourez la gamme, ou dites-nous ce qu'il vous faut : un sachet pour la maison, ou du café vert au kilo.",
+    how2Title: "Écrivez-nous sur WhatsApp",
+    how2Text: "Nous répondons avec le prix, la disponibilité et les frais de livraison jusqu'à votre ville.",
+    how3Title: "Payez par mobile money",
+    how3Text: "Une fois la commande confirmée, payez par MTN Mobile Money ou Orange Money, et nous expédions votre café.",
+    orderOnWhatsAppShort: "Commander sur WhatsApp",
+    storyMore: "Lire notre histoire",
+    footerTagline: "De l'Arabica des hautes terres du Bui, cultivé, transformé et vendu ensemble par nos membres.",
+    footerCoffee: "Café",
+    footerCooperative: "Coopérative",
+    footerContact: "Contact",
+    footerPay: "Nous acceptons MTN Mobile Money et Orange Money.",
+    trackMyOrder: "Suivre ma commande",
+    myAccount: "Mon compte",
+    ourFarmers: "Nos agriculteurs",
+    allRightsReserved: "Tous droits réservés.",
   },
 } as const;
 
@@ -305,6 +345,26 @@ export interface Translations {
   orderStripText: string;
   lotsComingTitle: string;
   lotsComingText: string;
+  signIn: string;
+  howHeading: string;
+  howLead: string;
+  how1Title: string;
+  how1Text: string;
+  how2Title: string;
+  how2Text: string;
+  how3Title: string;
+  how3Text: string;
+  orderOnWhatsAppShort: string;
+  storyMore: string;
+  footerTagline: string;
+  footerCoffee: string;
+  footerCooperative: string;
+  footerContact: string;
+  footerPay: string;
+  trackMyOrder: string;
+  myAccount: string;
+  ourFarmers: string;
+  allRightsReserved: string;
 }
 
 export function getT(lang: Lang): Translations {

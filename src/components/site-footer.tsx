@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { FollowOnFacebook } from "@/components/share-links";
+import { T } from "@/components/t";
 import { cooperative } from "@/lib/data";
+import type { Translations } from "@/lib/i18n";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 
 /*
@@ -15,31 +17,35 @@ const COPYRIGHT_YEAR = 2026;
 
 const footerLink = "inline-flex min-h-11 items-center text-sand underline-offset-4 hover:underline";
 
-const COFFEE = [
-  { href: "/shop", label: "All coffee" },
-  { href: "/shop?category=roasted", label: "Roasted coffee" },
-  { href: "/shop?category=green", label: "Green coffee" },
-  { href: "/shop?category=subscription", label: "Subscriptions" },
-  { href: "/track", label: "Track my order" },
+type FooterLink = { href: string; label: keyof Translations };
+
+const COFFEE: FooterLink[] = [
+  { href: "/shop", label: "allCoffee" },
+  { href: "/shop?category=roasted", label: "categoryRoasted" },
+  { href: "/shop?category=green", label: "categoryGreen" },
+  { href: "/shop?category=subscription", label: "categorySubscription" },
+  { href: "/track", label: "trackMyOrder" },
 ];
 
-const COOPERATIVE = [
-  { href: "/our-story", label: "Our story" },
-  { href: "/process", label: "Our process" },
-  { href: "/farmers", label: "Our farmers" },
-  { href: "/trace", label: "Trace a bag" },
-  { href: "/account", label: "My account" },
+const COOPERATIVE: FooterLink[] = [
+  { href: "/our-story", label: "ourStory" },
+  { href: "/process", label: "ourProcess" },
+  { href: "/farmers", label: "ourFarmers" },
+  { href: "/trace", label: "traceABag" },
+  { href: "/account", label: "myAccount" },
 ];
 
-function LinkColumn({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+function LinkColumn({ id, title, links }: { id: string; title: keyof Translations; links: FooterLink[] }) {
   return (
-    <nav aria-label={title}>
-      <h2 className="type-label text-sand">{title}</h2>
+    <nav aria-labelledby={id}>
+      <h2 id={id} className="type-label text-sand">
+        <T k={title} />
+      </h2>
       <ul className="mt-2">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} prefetch={false} className={footerLink}>
-              {l.label}
+              <T k={l.label} />
             </Link>
           </li>
         ))}
@@ -59,13 +65,17 @@ export function SiteFooter() {
             <span className="sr-only">{cooperative.name}, home</span>
           </Link>
           <p className="type-title mt-4 text-sand">{cooperative.name}</p>
-          <p className="mt-2 max-w-[36ch] text-mist-on-soil">Highland Arabica from the Bui highlands, grown, processed and sold together by our members.</p>
+          <p className="mt-2 max-w-[36ch] text-mist-on-soil">
+            <T k="footerTagline" />
+          </p>
           <p className="mt-3 text-mist-on-soil">{cooperative.location}</p>
         </div>
-        <LinkColumn title="Coffee" links={COFFEE} />
-        <LinkColumn title="Cooperative" links={COOPERATIVE} />
+        <LinkColumn id="footer-coffee" title="footerCoffee" links={COFFEE} />
+        <LinkColumn id="footer-coop" title="footerCooperative" links={COOPERATIVE} />
         <div className="flex min-w-0 flex-col items-start">
-          <h2 className="type-label text-sand">Contact</h2>
+          <h2 className="type-label text-sand">
+            <T k="footerContact" />
+          </h2>
           <ul className="mt-2">
             <li>
               <a href={phoneLink()} className={`${footerLink} type-data whitespace-nowrap`}>
@@ -93,13 +103,15 @@ export function SiteFooter() {
               </li>
             )}
           </ul>
-          <p className="mt-4 text-mist-on-soil">We accept MTN Mobile Money and Orange Money.</p>
+          <p className="mt-4 text-mist-on-soil">
+            <T k="footerPay" />
+          </p>
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 py-1 text-xs text-mist-on-soil">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 py-1 text-xs text-mist-on-soil max-md:pb-24">
           <span className="mr-auto py-3">
-            © {COPYRIGHT_YEAR} {cooperative.name}. All rights reserved.
+            © {COPYRIGHT_YEAR} {cooperative.name}. <T k="allRightsReserved" />
           </span>
           <Link href="/portal" prefetch={false} className={footerLink}>
             Staff platform

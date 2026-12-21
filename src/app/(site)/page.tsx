@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cherries from "@/assets/story/cherries.jpg";
+import handSorting from "@/assets/story/hand-sorting.jpg";
 import { T } from "@/components/t";
 import { TCall } from "@/components/t-call";
 import { SHIPPING_XAF } from "@/components/storefront/catalog";
@@ -42,6 +43,12 @@ const STAGES: { id: StageId; key: keyof Translations }[] = [
   { id: "sorting", key: "stage_sorting" },
 ];
 
+const HOW: { title: keyof Translations; text: keyof Translations }[] = [
+  { title: "how1Title", text: "how1Text" },
+  { title: "how2Title", text: "how2Text" },
+  { title: "how3Title", text: "how3Text" },
+];
+
 const textLink =
   "inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2";
 
@@ -52,48 +59,77 @@ export default function Home() {
   const leadGrowers = leadLot.farmerIds.flatMap((id) => getFarmer(id) ?? []);
   const harvestYear = new Date(leadLot.harvestDate).getUTCFullYear();
 
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: cooperative.name,
+    alternateName: cooperative.shortName,
+    url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+    logo: "/icon.png",
+    email: cooperative.email,
+    telephone: cooperative.phone,
+    address: { "@type": "PostalAddress", addressLocality: "Kumbo", addressRegion: "North West Region", addressCountry: "CM" },
+    sameAs: cooperative.facebook ? [cooperative.facebook] : undefined,
+  };
+
   return (
     <>
-      {/* Hero: the coffee itself, then six farms on one ridge, standing on volcanic soil. */}
-      <section aria-labelledby="hero-heading" className="bg-background">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 px-4 pb-10 pt-8 sm:pb-14 sm:pt-12 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:items-end lg:pt-16">
-          <div className="lg:col-span-6 lg:self-center">
-            <h1 id="hero-heading" className="type-display text-brand">
-              <T k="heroHeading" />
-            </h1>
-            <p className="type-lead mt-5 max-w-[60ch] text-foreground">
-              <T k="heroLead" />
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/shop" className="btn btn-primary btn-lg">
-                <T k="shopHarvest" />
-              </Link>
-              <Link href={published.farmers ? "/our-story" : "/process"} className="btn btn-secondary btn-lg">
-                <T k={published.farmers ? "meetFarmers" : "ourProcess"} />
-              </Link>
-            </div>
-          </div>
-          {/* A real photograph first, so the first thing anyone sees is the coffee itself, not a drawing. */}
-          <figure className="lg:col-span-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      {/*
+        Hero: the coffee itself on volcanic soil. On a phone the portrait photo
+        fills the screen behind the words, under a soil scrim; from lg it takes
+        the right half at its own resolution, with the words on soil beside it.
+      */}
+      <section aria-labelledby="hero-heading">
+        <div className="on-dark relative isolate overflow-hidden bg-brand">
+          <figure className="absolute inset-0 -z-10 lg:left-1/2">
             <Image
               src={cherries}
               alt="A cluster of Arabica coffee cherries on the branch, most ripe red, some still orange and green"
               priority
-              sizes="(min-width: 1152px) 540px, (min-width: 1024px) 47vw, 100vw"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               placeholder="blur"
-              className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[5/4]"
+              className="object-cover object-[50%_35%]"
             />
-            <figcaption className="mt-2 text-sm text-muted">Arabica cherries ripening on the branch.</figcaption>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_top,rgb(35_26_22/0.94)_0%,rgb(35_26_22/0.78)_42%,rgb(35_26_22/0.2)_100%)] lg:bg-[linear-gradient(to_right,var(--brand)_0%,rgb(51_34_27/0.35)_22%,transparent_45%)]"
+            />
+            <figcaption className="absolute bottom-3 right-4 hidden text-xs text-mist-on-soil lg:block">
+              Arabica cherries ripening on the branch.
+            </figcaption>
           </figure>
-          {/* The ridge runs the full width under both. On a phone it is below the fold, so its one moment waits until it is in view. */}
-          {published.farmers && (
-            <RipenOnView className="h-64 sm:h-72 lg:col-span-12 lg:h-72">
-              <HeroRidge farmers={farmers} labelledBy="ridge-caption" className="h-full" />
-            </RipenOnView>
-          )}
+          <div className="mx-auto grid min-h-[82svh] max-w-6xl content-end px-4 pb-12 pt-40 sm:min-h-[70svh] lg:min-h-[600px] lg:grid-cols-2 lg:content-center lg:py-20">
+            <div className="anim-enter max-w-xl lg:pr-10">
+              <h1 id="hero-heading" className="type-display text-white">
+                <T k="heroHeading" />
+              </h1>
+              <p className="type-lead mt-5 max-w-[56ch] font-[450] tracking-[0.01em] text-sand">
+                <T k="heroLead" />
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/shop" className="btn btn-primary btn-lg">
+                  <T k="shopHarvest" />
+                </Link>
+                <Link href={published.farmers ? "/our-story" : "/process"} className="btn btn-on-dark btn-lg">
+                  <T k={published.farmers ? "meetFarmers" : "ourProcess"} />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="on-dark bg-brand text-sand">
+        {/* Six farms on one ridge, once the farm records are real. */}
+        {published.farmers && (
+          <div className="mx-auto max-w-6xl px-4 pt-10">
+            <RipenOnView className="h-64 sm:h-72 lg:h-72">
+              <HeroRidge farmers={farmers} labelledBy="ridge-caption" className="h-full" />
+            </RipenOnView>
+          </div>
+        )}
+
+        <div className={published.lots ? "on-dark bg-brand text-sand" : "border-b border-border bg-surface"}>
           {published.lots ? (
             <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 px-4 py-6 lg:grid-cols-[repeat(12,minmax(0,1fr))] lg:items-end lg:py-8">
               <p id="ridge-caption" className="text-sm text-mist-on-soil lg:col-span-5 lg:pb-3">
@@ -107,10 +143,10 @@ export default function Home() {
             // How buying works, said once, where a business buyer looks first.
             <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:flex-row sm:items-center sm:justify-between lg:py-8">
               <div>
-                <p className="type-title text-sand">
+                <p className="type-title text-brand">
                   <T k="orderStripTitle" />
                 </p>
-                <p className="mt-1 text-mist-on-soil">
+                <p className="mt-1 text-muted">
                   <T k="orderStripText" />
                 </p>
               </div>
@@ -119,11 +155,11 @@ export default function Home() {
                   href={whatsappLink(`Hello ${cooperative.shortName}, I would like to order coffee.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-on-dark"
+                  className="btn btn-whatsapp"
                 >
                   <T k="messageOnWhatsApp" />
                 </a>
-                <a href={phoneLink()} className="type-data inline-flex min-h-11 items-center text-lg text-sand underline-offset-4 hover:underline">
+                <a href={phoneLink()} className="type-data inline-flex min-h-11 items-center text-lg text-brand underline-offset-4 hover:underline">
                   <span className="whitespace-nowrap">{cooperative.phone}</span>
                 </a>
               </div>
@@ -206,6 +242,69 @@ export default function Home() {
             })),
           ]}
         />
+      </section>
+
+      {/* How to order: three real steps on soil, with the one button that starts them. */}
+      <section aria-labelledby="how-heading" className="on-dark bg-brand text-sand">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+            <div className="max-w-[60ch]">
+              <h2 id="how-heading" className="type-h2 text-white">
+                <T k="howHeading" />
+              </h2>
+              <p className="mt-3 text-mist-on-soil">
+                <T k="howLead" />
+              </p>
+            </div>
+            <a
+              href={whatsappLink(`Hello ${cooperative.shortName}, I would like to order coffee.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-lg shrink-0"
+            >
+              <T k="orderOnWhatsAppShort" />
+            </a>
+          </div>
+          <ol className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[repeat(3,minmax(0,1fr))] md:gap-10">
+            {HOW.map((step, i) => (
+              <li key={step.title} className="border-t border-white/20 pt-5">
+                <span aria-hidden="true" className="type-data text-3xl text-cherry-lift tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="type-title mt-2 text-white">
+                  <T k={step.title} />
+                </h3>
+                <p className="mt-2 max-w-[42ch] text-mist-on-soil">
+                  <T k={step.text} />
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* The cooperative in one picture and one paragraph, then the way into the full story. */}
+      <section aria-labelledby="story-band-heading" className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <Image
+            src={handSorting}
+            alt="Women at long tables under a tin roof, sorting green coffee beans by hand"
+            sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 100vw"
+            placeholder="blur"
+            className="aspect-[4/5] w-full max-w-md rounded-2xl object-cover"
+          />
+          <div>
+            <h2 id="story-band-heading" className="type-h2 max-w-[22ch] text-brand">
+              <T k="storyHeading" />
+            </h2>
+            <p className="type-lead mt-5 max-w-[60ch] text-foreground">
+              <T k="storyLead1" />
+            </p>
+            <Link href="/our-story" className={`${textLink} mt-4`}>
+              <T k="storyMore" />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* From cherry to green bean: the four stages, each a way into the process page. */}

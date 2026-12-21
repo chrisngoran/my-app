@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 /** The public website's header and footer. The staff admin sits outside this group and has its own. */
 export default function SiteLayout({ children }: LayoutProps<"/">) {
@@ -10,6 +11,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppFloat />
     </>
   );
 }
