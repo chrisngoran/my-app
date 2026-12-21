@@ -75,6 +75,16 @@ const T = {
     memberFamiliesLead: "Some of the families whose coffee is in this season's lots, from the highest farm to the lowest.",
     orderFromFarms: "Order from these farms",
     orderFromFarmsCopy: "Order direct from the cooperative, delivered across Cameroon and abroad.",
+    // Process page
+    ourProcess: "Our process",
+    processHeading: "From cherry to green bean",
+    processLead: "Good coffee is made long before it is roasted. These are the four stages every lot goes through after the trees, from the day the cherries are picked to the day the green beans are bagged.",
+    processStepsLink: "See each processing stage",
+    processOrderHeading: "Taste where it all ends up",
+    stage_harvesting: "Harvesting",
+    stage_wetMill: "Wet mill",
+    stage_dryMill: "Dry mill",
+    stage_sorting: "Green bean sorting",
   },
   fr: {
     // Nav / header
@@ -148,6 +158,16 @@ const T = {
     memberFamiliesLead: "Certaines des familles dont le café se trouve dans les lots de cette saison, de la ferme la plus haute à la plus basse.",
     orderFromFarms: "Commander depuis ces fermes",
     orderFromFarmsCopy: "Commandez directement à la coopérative, livré dans tout le Cameroun et à l'étranger.",
+    // Process page
+    ourProcess: "Notre procédé",
+    processHeading: "De la cerise au café vert",
+    processLead: "Un bon café se fait bien avant la torréfaction. Voici les quatre étapes que suit chaque lot après l'arbre, du jour de la cueillette des cerises au jour où le café vert est mis en sac.",
+    processStepsLink: "Voir chaque étape du traitement",
+    processOrderHeading: "Goûtez le résultat",
+    stage_harvesting: "Récolte",
+    stage_wetMill: "Voie humide",
+    stage_dryMill: "Voie sèche",
+    stage_sorting: "Tri du café vert",
   },
 } as const;
 
@@ -222,6 +242,16 @@ export interface Translations {
   memberFamiliesLead: string;
   orderFromFarms: string;
   orderFromFarmsCopy: string;
+  // Process page
+  ourProcess: string;
+  processHeading: string;
+  processLead: string;
+  processStepsLink: string;
+  processOrderHeading: string;
+  stage_harvesting: string;
+  stage_wetMill: string;
+  stage_dryMill: string;
+  stage_sorting: string;
 }
 
 export function getT(lang: Lang): Translations {

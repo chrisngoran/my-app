@@ -38,6 +38,9 @@ export function SiteFooter() {
             <Link href="/our-story" prefetch={false} className={footerLink}>
               Our story
             </Link>
+            <Link href="/process" prefetch={false} className={footerLink}>
+              Our process
+            </Link>
             <Link href="/farmers" prefetch={false} className={footerLink}>
               Our farmers
             </Link>

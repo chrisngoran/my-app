@@ -14,7 +14,8 @@ function NavLinks({ pathname, labels }: { pathname: string | null; labels: strin
   const NAV = [
     { href: "/shop", label: labels[0] },
     { href: "/our-story", label: labels[1] },
-    { href: "/trace", label: labels[2] },
+    { href: "/process", label: labels[2] },
+    { href: "/trace", label: labels[3] },
   ];
   return (
     <>
@@ -97,7 +98,7 @@ function OrderPill({ className = "" }: { className?: string }) {
 export function SiteHeader() {
   const { currency, setCurrency, lang, setLang } = useStore();
   const t = getT(lang);
-  const navLabels = [t.shop, t.ourStory, t.traceABag];
+  const navLabels = [t.shop, t.ourStory, t.ourProcess, t.traceABag];
 
   return (
     <header className="border-b border-border bg-background print:hidden">

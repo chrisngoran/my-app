@@ -188,6 +188,12 @@ export default function OurStoryPage() {
             </li>
           ))}
         </ol>
+        <Link
+          href="/process"
+          className="mt-8 inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2 sm:mt-10"
+        >
+          <T k="processStepsLink" />
+        </Link>
       </section>
 
       <section aria-labelledby="farmers-heading" className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
