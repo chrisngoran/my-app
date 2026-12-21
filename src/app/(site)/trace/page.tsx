@@ -5,6 +5,7 @@ import { LotSearch } from "@/components/trace/lot-search";
 import { formatHarvestDate, lotFarmers } from "@/components/trace/lot-utils";
 import { RidgeEdge } from "@/components/trace/ridge-edge";
 import { T } from "@/components/t";
+import type { Translations } from "@/lib/i18n";
 import { cooperative, lots, published } from "@/lib/data";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -15,28 +16,10 @@ export const metadata: Metadata = {
 };
 
 // A real sequence, so the rail numbers its steps.
-const STEPS = [
-  {
-    title: "Picked on the farm",
-    text: "Members hand-pick only ripe red cherries on their family plots across the Bui highlands.",
-  },
-  {
-    title: "Weighed and recorded",
-    text: "At collection, every delivery is weighed and logged against the farmer who grew it.",
-  },
-  {
-    title: "Processed as a lot",
-    text: "Cherries are washed, honey-processed or sun-dried together and given a unique lot code.",
-  },
-  {
-    title: "Cupped and graded",
-    text: "Each lot is tested for moisture, screen size and defects, then cupped and scored.",
-  },
-  {
-    title: "Printed on your bag",
-    text: "The lot code and QR code on your bag link straight back to this record.",
-  },
-];
+const STEPS = [1, 2, 3, 4, 5].map((n) => ({
+  title: `traceStep${n}Title` as keyof Translations,
+  text: `traceStep${n}Text` as keyof Translations,
+}));
 
 export default function TracePage() {
   const sortedLots = [...lots].sort((a, b) => b.harvestDate.localeCompare(a.harvestDate));
@@ -49,11 +32,10 @@ export default function TracePage() {
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-20 sm:pt-14 sm:pb-28 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-14">
           <div>
             <h1 id="trace-heading" className="type-h1 text-balance">
-              Trace your bag to the farm
+              <T k="traceHero" />
             </h1>
             <p className="type-lead mt-4 max-w-[60ch] text-pretty font-[450] tracking-[0.01em]">
-              Every bag of GREENVENTURES coffee carries a lot code. Scan the QR code or type the code below to see who
-              grew your coffee, where, when it was harvested and how it scored.
+              <T k="traceHeroLead" />
             </p>
           </div>
           {published.lots ? (
@@ -77,10 +59,10 @@ export default function TracePage() {
       <section aria-labelledby="how-heading" className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
         <div>
           <h2 id="how-heading" className="type-h2 text-balance text-brand">
-            How traceability works
+            <T k="traceHowHeading" />
           </h2>
           <p className="mt-3 max-w-[60ch] text-pretty text-foreground">
-            Each step is recorded by the cooperative against the lot code.
+            <T k="traceHowLead" />
           </p>
         </div>
         <ol className="space-y-0">
@@ -95,8 +77,12 @@ export default function TracePage() {
               >
                 {i + 1}
               </span>
-              <h3 className="type-title text-brand">{step.title}</h3>
-              <p className="mt-1 max-w-[60ch] text-pretty text-muted">{step.text}</p>
+              <h3 className="type-title text-brand">
+                <T k={step.title} />
+              </h3>
+              <p className="mt-1 max-w-[60ch] text-pretty text-muted">
+                <T k={step.text} />
+              </p>
             </li>
           ))}
         </ol>

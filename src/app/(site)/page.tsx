@@ -8,13 +8,12 @@ import { TCall } from "@/components/t-call";
 import { SHIPPING_XAF } from "@/components/storefront/catalog";
 import { HeroRidge } from "@/components/storefront/hero-art";
 import { StageIcon } from "@/components/process/stage-icon";
-import { LiveProductList } from "@/components/storefront/live-product";
-import { LotTag } from "@/components/storefront/lot-tag";
-import { NoCoffeeOnSale, ProductCard } from "@/components/storefront/product-card";
+import { LotsList } from "@/components/buyers/lots-list";
+import { OriginFacts } from "@/components/buyers/origin-facts";
 import { RipenOnView } from "@/components/storefront/ripen-on-view";
 import { LotSearch } from "@/components/trace/lot-search";
 import { formatFcfaText } from "@/lib/currency";
-import { cooperative, farmers, getFarmer, getLot, lots, products, published } from "@/lib/data";
+import { cooperative, farmers, lots, published, saleLots } from "@/lib/data";
 import type { StageId } from "@/lib/process-stages";
 import type { Translations } from "@/lib/i18n";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
@@ -24,17 +23,7 @@ export const metadata: Metadata = {
   description: cooperative.story,
 };
 
-/** The lead lot (the highest-scoring micro-lot), then two everyday coffees as compact rows. */
-const LEAD = "meluf-natural-micro-lot";
-const ALSO = ["bui-highlands-medium-roast", "kumbo-honey-espresso"];
 
-/** The four ranges, from the catalogue's own categories. */
-const OFFERS: { category: string; title: keyof Translations; text: keyof Translations }[] = [
-  { category: "roasted", title: "categoryRoasted", text: "offerRoasted" },
-  { category: "micro-lot", title: "categoryMicroLot", text: "offerMicroLot" },
-  { category: "green", title: "categoryGreen", text: "offerGreen" },
-  { category: "subscription", title: "categorySubscription", text: "offerSubscription" },
-];
 
 const STAGES: { id: StageId; key: keyof Translations }[] = [
   { id: "harvesting", key: "stage_harvesting" },
@@ -43,21 +32,16 @@ const STAGES: { id: StageId; key: keyof Translations }[] = [
   { id: "sorting", key: "stage_sorting" },
 ];
 
-const HOW: { title: keyof Translations; text: keyof Translations }[] = [
-  { title: "how1Title", text: "how1Text" },
-  { title: "how2Title", text: "how2Text" },
-  { title: "how3Title", text: "how3Text" },
+const BUY_STEPS: { title: keyof Translations; text: keyof Translations }[] = [
+  { title: "buyStep1Title", text: "buyStep1Text" },
+  { title: "buyStep2Title", text: "buyStep2Text" },
+  { title: "buyStep3Title", text: "buyStep3Text" },
 ];
 
 const textLink =
   "inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2";
 
 export default function Home() {
-  const lead = products.find((p) => p.slug === LEAD) ?? products[0];
-  const also = ALSO.flatMap((slug) => products.filter((p) => p.slug === slug && p.slug !== lead.slug));
-  const leadLot = getLot(lead.lotCode) ?? lots[0];
-  const leadGrowers = leadLot.farmerIds.flatMap((id) => getFarmer(id) ?? []);
-  const harvestYear = new Date(leadLot.harvestDate).getUTCFullYear();
 
   const orgLd = {
     "@context": "https://schema.org",
@@ -106,14 +90,14 @@ export default function Home() {
                 <T k="heroHeading" />
               </h1>
               <p className="type-lead mt-5 max-w-[56ch] font-[450] tracking-[0.01em] text-sand">
-                <T k="heroLead" />
+                <T k="heroBuyLead" />
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/shop" className="btn btn-primary btn-lg">
-                  <T k="shopHarvest" />
+                <Link href="/buy?type=sample#quote" className="btn btn-primary btn-lg">
+                  <T k="requestSample" />
                 </Link>
-                <Link href={published.farmers ? "/our-story" : "/process"} className="btn btn-on-dark btn-lg">
-                  <T k={published.farmers ? "meetFarmers" : "ourProcess"} />
+                <Link href="/buy?type=quote#quote" className="btn btn-on-dark btn-lg">
+                  <T k="getQuote" />
                 </Link>
               </div>
             </div>
@@ -140,133 +124,52 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            // How buying works, said once, where a business buyer looks first.
-            <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-7 sm:flex-row sm:items-center sm:justify-between lg:py-8">
-              <div>
-                <p className="type-title text-brand">
-                  <T k="orderStripTitle" />
-                </p>
-                <p className="mt-1 text-muted">
-                  <T k="orderStripText" />
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
-                <a
-                  href={whatsappLink(`Hello ${cooperative.shortName}, I would like to order coffee.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <T k="messageOnWhatsApp" />
-                </a>
-                <a href={phoneLink()} className="type-data inline-flex min-h-11 items-center text-lg text-brand underline-offset-4 hover:underline">
-                  <span className="whitespace-nowrap">{cooperative.phone}</span>
-                </a>
-              </div>
+            // The facts a green coffee buyer looks for first.
+            <div className="py-2">
+              <OriginFacts />
             </div>
           )}
         </div>
       </section>
 
-      {/* The ranges, the way a trade buyer scans a supplier: four lines, one link each. */}
-      <section aria-labelledby="offer-heading" className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
-        <div className="max-w-[62ch]">
-          <h2 id="offer-heading" className="type-h2 text-brand">
-            <T k="offerHeading" />
-          </h2>
-          <p className="type-lead mt-3 text-foreground">
-            <T k="offerLead" />
-          </p>
-        </div>
-        <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(4,minmax(0,1fr))]">
-          {OFFERS.map((o) => (
-            <li key={o.category} className="flex flex-col border-t-2 border-brand py-5">
-              <h3 className="type-title text-brand">
-                <T k={o.title} />
-              </h3>
-              <p className="mt-2 flex-1 text-foreground">
-                <T k={o.text} />
-              </p>
-              <Link href={`/shop?category=${o.category}`} prefetch={false} className={`${textLink} mt-2 self-start`}>
-                <T k="seeRange" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/*
-        One lead lot with its record beside it, then two everyday coffees as
-        rows. How ordering works sits right here, where people pick.
-      */}
-      <section aria-labelledby="harvest-heading" className="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:pb-16 sm:pt-14">
+      {/* Current lots, as a buyer compares them, with the way to ask for a sample. */}
+      <section aria-labelledby="lots-heading" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div className="max-w-[62ch]">
-            <h2 id="harvest-heading" className="type-h2 text-brand">
-              {published.lots ? <TCall k="fromHarvestYear" args={[harvestYear]} /> : <T k="ourCoffee" />}
+            <h2 id="lots-heading" className="type-h2 text-brand">
+              <T k="lotsHeading" />
             </h2>
-            <p className="mt-3 text-foreground">
-              <T k={published.prices ? "harvestOrderNote" : "coffeeOrderNote"} />
+            <p className="mt-2 text-muted">
+              <T k="lotsLead" />
             </p>
           </div>
-          <Link
-            href="/shop"
-            className={textLink}
-          >
-            <T k="allCoffee" />
+          <Link href="/buy" className={textLink}>
+            <T k="buyNav" />
           </Link>
         </div>
-        <LiveProductList
-          className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 sm:grid-cols-[repeat(2,minmax(0,1fr))]"
-          empty={<NoCoffeeOnSale />}
-          items={[
-            {
-              slug: lead.slug,
-              className: "min-w-0 sm:col-span-2",
-              node: (
-                <div
-                  className={`grid grid-cols-[minmax(0,1fr)] gap-8 border-b border-border pb-10 md:items-start lg:gap-14 ${
-                    published.lots ? "md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
-                  }`}
-                >
-                  <ProductCard product={lead} layout="stack" headingLevel="h3" />
-                  {published.lots && (
-                    <LotTag lot={leadLot} growers={published.farmers ? leadGrowers : []} headingLevel="h3" action="link" />
-                  )}
-                </div>
-              ),
-            },
-            ...also.map((p) => ({
-              slug: p.slug,
-              node: <ProductCard product={p} layout="row" headingLevel="h3" />,
-            })),
-          ]}
-        />
+        <div className="mt-6">
+          <LotsList lots={saleLots} />
+        </div>
       </section>
 
-      {/* How to order: three real steps on soil, with the one button that starts them. */}
+      {/* How buying works: three steps on soil, with the button that starts them. */}
       <section aria-labelledby="how-heading" className="on-dark bg-brand text-sand">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
             <div className="max-w-[60ch]">
               <h2 id="how-heading" className="type-h2 text-white">
-                <T k="howHeading" />
+                <T k="buyStepsHeading" />
               </h2>
               <p className="mt-3 text-mist-on-soil">
-                <T k="howLead" />
+                <T k="buyLead" />
               </p>
             </div>
-            <a
-              href={whatsappLink(`Hello ${cooperative.shortName}, I would like to order coffee.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp btn-lg shrink-0"
-            >
-              <T k="orderOnWhatsAppShort" />
-            </a>
+            <Link href="/buy?type=quote#quote" className="btn btn-primary btn-lg shrink-0">
+              <T k="getQuote" />
+            </Link>
           </div>
           <ol className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[repeat(3,minmax(0,1fr))] md:gap-10">
-            {HOW.map((step, i) => (
+            {BUY_STEPS.map((step, i) => (
               <li key={step.title} className="border-t border-white/20 pt-5">
                 <span aria-hidden="true" className="type-data text-3xl text-cherry-lift tabular-nums">
                   {String(i + 1).padStart(2, "0")}
@@ -371,11 +274,11 @@ export default function Home() {
             </h2>
             <p className="mt-3 max-w-[60ch] text-foreground"><T k="cafesRoasters" /></p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/shop" className="btn btn-primary btn-lg">
-                <T k="shopHarvest" />
+              <Link href="/buy?type=sample#quote" className="btn btn-primary btn-lg">
+                <T k="requestSample" />
               </Link>
-              <Link href="/shop?category=subscription" prefetch={false} className="btn btn-secondary btn-lg">
-                <T k="startSubscription" />
+              <Link href="/buy?type=quote#quote" className="btn btn-secondary btn-lg">
+                <T k="getQuote" />
               </Link>
             </div>
           </div>

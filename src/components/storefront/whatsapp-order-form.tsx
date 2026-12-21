@@ -9,6 +9,7 @@ import { cooperative } from "@/lib/data";
 import { phoneLink, whatsappLink } from "@/lib/whatsapp";
 import { AlertMark, EmptyCart, useCartLines } from "./cart-view";
 import { type DeliveryOption, deliveryFee, formatWeight, SHIPPING_XAF } from "./catalog";
+import { T } from "@/components/t";
 
 const inputClass =
   "mt-1.5 block min-h-12 w-full rounded-lg border border-field-border bg-surface px-3 py-2 text-base font-normal tracking-normal text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent aria-[invalid=true]:border-danger";
@@ -120,7 +121,7 @@ function SentPanel({ town, orderRef, onNewOrder }: { town: string; orderRef: str
   return (
     <div className="anim-enter max-w-2xl rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h2 ref={heading} tabIndex={-1} className="type-h2 scroll-mt-6 text-brand outline-none">
-        Thank you. Now press Send in WhatsApp.
+        <T k="thanksPressSend" />
       </h2>
       {route && <RouteLine town={town} draw={inFront} />}
       <p className="mt-6 max-w-[60ch] text-foreground [overflow-wrap:anywhere]">
@@ -134,16 +135,16 @@ function SentPanel({ town, orderRef, onNewOrder }: { town: string; orderRef: str
             href={`/track?ref=${orderRef}`}
             className="font-semibold text-accent underline underline-offset-[3px] hover:decoration-2"
           >
-            Track this order
+            <T k="trackThisOrder" />
           </Link>
         </p>
       )}
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" onClick={onNewOrder} className="btn btn-primary btn-lg">
-          Start a new order
+          <T k="startNewOrder" />
         </button>
         <Link href="/shop" className="btn btn-secondary btn-lg">
-          Back to the shop
+          <T k="backToShop" />
         </Link>
       </div>
       <p className="mt-4 text-sm text-muted">
@@ -222,7 +223,7 @@ function AccountHint() {
       <p className="mt-3 text-sm text-muted [overflow-wrap:anywhere]">
         Signed in as {me.name}. This order will appear in{" "}
         <Link href="/account" className="font-semibold text-accent underline underline-offset-[3px]">
-          My account
+          <T k="myAccount" />
         </Link>
         .
       </p>
@@ -232,7 +233,7 @@ function AccountHint() {
     <p className="mt-3 text-sm text-muted">
       Want to follow this order later?{" "}
       <a href="/api/auth/google?as=customer&next=%2Forder" className="font-semibold text-accent underline underline-offset-[3px]">
-        Sign in with Google
+        <T k="signInWithGoogle" />
       </a>{" "}
       before sending. Optional.
     </p>
@@ -263,7 +264,7 @@ export function WhatsAppOrderForm() {
   const [sent, setSent] = useState(false);
   /** Made when Send is first tapped (a random value cannot be part of the prebuilt page), kept until a new order starts. */
   const orderRef = useRef<string | null>(null);
-  /** The reference of the order just sent, for the "Track this order" link. */
+  /** The reference of the order just sent, for the "<T k="trackThisOrder" />" link. */
   const [sentRef, setSentRef] = useState<string | null>(null);
   /** Set when the visitor tried to send with fields missing; errors show from then on. */
   const [attempted, setAttempted] = useState(false);
@@ -359,10 +360,10 @@ export function WhatsAppOrderForm() {
           checkFields();
         }}
       >
-        <h2 className="type-title text-brand">Your details</h2>
+        <h2 className="type-title text-brand"><T k="yourDetails" /></h2>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
           <label className={labelClass}>
-            Full name
+            <T k="fullName" />
             <Required />
             <input
               ref={nameInput}
@@ -384,7 +385,7 @@ export function WhatsAppOrderForm() {
             )}
           </label>
           <label className={labelClass}>
-            Town or city
+            <T k="townOrCity" />
             <Required />
             <input
               ref={cityInput}
@@ -420,7 +421,7 @@ export function WhatsAppOrderForm() {
           </label>
         </div>
         <fieldset aria-describedby={`${ids}-delivery-hint`}>
-          <legend className="type-label text-foreground">Delivery</legend>
+          <legend className="type-label text-foreground"><T k="delivery" /></legend>
           <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
             {(
               [
@@ -464,7 +465,7 @@ export function WhatsAppOrderForm() {
 
       <aside className="min-w-0 rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-6" aria-labelledby="order-summary-heading">
         <h2 id="order-summary-heading" className="type-title text-brand">
-          Your order
+          <T k="yourOrder" />
         </h2>
         {!loaded ? (
           <div className="mt-3">
@@ -488,7 +489,7 @@ export function WhatsAppOrderForm() {
                       {l.product.seller.village ? `, ${l.product.seller.village}` : ""}
                     </p>
                   ) : l.product.category === "subscription" ? (
-                    <p className="mt-1 text-sm text-muted">Rotating lots</p>
+                    <p className="mt-1 text-sm text-muted"><T k="rotateLots" /></p>
                   ) : (
                     <p className="mt-1.5">
                       <span className="sr-only">Lot </span>
@@ -500,19 +501,19 @@ export function WhatsAppOrderForm() {
             </ul>
             <dl className="mt-4 space-y-1.5 border-t border-border pt-3 text-sm">
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Coffee total</dt>
+                <dt className="text-muted"><T k="coffeeTotal" /></dt>
                 <dd className="min-w-0 text-right [overflow-wrap:anywhere]">
                   <Price xaf={subtotalXaf} />
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Delivery (estimate)</dt>
+                <dt className="text-muted"><T k="deliveryEstimate" /></dt>
                 <dd className="min-w-0 text-right [overflow-wrap:anywhere]">
                   <Price xaf={feeXaf} />
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3 text-brand">
-                <dt className="type-label">Estimated total</dt>
+                <dt className="type-label"><T k="estimatedTotal" /></dt>
                 <dd className="min-w-0 text-right [overflow-wrap:anywhere]">
                   <Price xaf={totalXaf} className="type-data text-lg" />
                 </dd>
@@ -540,7 +541,7 @@ export function WhatsAppOrderForm() {
               className="btn btn-whatsapp btn-lg mt-5 w-full"
             >
               <WhatsAppGlyph />
-              Send order on WhatsApp
+              <T k="sendOrderOnWhatsApp" />
             </a>
             <p
               id={`${ids}-send-hint`}
@@ -555,7 +556,7 @@ export function WhatsAppOrderForm() {
               </span>
             </a>
             <p className="mt-3 text-sm text-muted">
-              No payment now. We confirm your order, then you pay by MTN MoMo or Orange Money.
+              <T k="noPaymentNow" />
             </p>
             <AccountHint />
           </>

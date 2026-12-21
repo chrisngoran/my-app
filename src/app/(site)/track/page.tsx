@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { OrderTimeline } from "@/components/order-timeline";
 import { hasDatabase, orderByRef } from "@/lib/db";
+import { T } from "@/components/t";
 
 export const metadata: Metadata = {
   title: "Track my order",
@@ -15,8 +16,8 @@ const REF = /^GV-[A-HJ-NP-Z2-9]{5}$/;
 export default function TrackPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8">
-      <h1 className="type-h2 text-brand">Track my order</h1>
-      <p className="mt-2 text-muted">Type the reference from your WhatsApp order message. It looks like GV-7K3PQ.</p>
+      <h1 className="type-h2 text-brand"><T k="trackMyOrder" /></h1>
+      <p className="mt-2 text-muted"><T k="trackLead" /></p>
       <Suspense fallback={<TrackForm value="" />}>
         <TrackResult searchParams={searchParams} />
       </Suspense>
@@ -56,16 +57,16 @@ async function TrackResult({ searchParams }: { searchParams: Promise<{ ref?: str
   let content = null;
   if (ref) {
     if (!REF.test(ref)) {
-      content = <p className="mt-4 text-sm font-medium text-danger">That does not look like an order reference. Check the letters after GV-.</p>;
+      content = <p className="mt-4 text-sm font-medium text-danger"><T k="trackBadRef" /></p>;
     } else if (!hasDatabase()) {
-      content = <p className="mt-4 text-sm text-muted">Order tracking starts once the shop is connected to its database.</p>;
+      content = <p className="mt-4 text-sm text-muted"><T k="trackNoDb" /></p>;
     } else {
       let order = null;
       try {
         order = await orderByRef(ref);
       } catch (e) {
         console.error("Could not look up order", e);
-        content = <p className="mt-4 text-sm text-muted">The order list could not be reached just now. Try again in a minute.</p>;
+        content = <p className="mt-4 text-sm text-muted"><T k="tryAgainLater" /></p>;
       }
       if (order) content = <div className="mt-6"><OrderTimeline order={order} /></div>;
       else if (!content)
@@ -83,7 +84,7 @@ async function TrackResult({ searchParams }: { searchParams: Promise<{ ref?: str
       <p className="mt-8 text-sm text-muted">
         Sign in to see all your orders in one place:{" "}
         <Link href="/account" className="font-semibold text-accent underline underline-offset-[3px]">
-          My account
+          <T k="myAccount" />
         </Link>
       </p>
     </>

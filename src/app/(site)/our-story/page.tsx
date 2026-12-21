@@ -127,7 +127,7 @@ export default function OurStoryPage() {
       {/* The cooperative's own photographs: hand-sorting and the mill in Kumbo. */}
       <section aria-labelledby="place-heading" className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <h2 id="place-heading" className="sr-only">
-          At the cooperative
+          <T k="atCooperative" />
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <figure className="col-span-2 lg:col-span-1">
@@ -138,7 +138,7 @@ export default function OurStoryPage() {
               placeholder="blur"
               className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-auto lg:h-96"
             />
-            <figcaption className="mt-2 text-sm text-muted">Sorting green coffee by hand, bean by bean, before it is bagged.</figcaption>
+            <figcaption className="mt-2 text-sm text-muted"><T k="capSorting" /></figcaption>
           </figure>
           <figure>
             <Image
@@ -148,7 +148,7 @@ export default function OurStoryPage() {
               placeholder="blur"
               className="aspect-[3/4] w-full rounded-lg object-cover lg:aspect-auto lg:h-96"
             />
-            <figcaption className="mt-2 text-sm text-muted">Our mill, where dried coffee is processed.</figcaption>
+            <figcaption className="mt-2 text-sm text-muted"><T k="capMill" /></figcaption>
           </figure>
           <figure>
             <Image
@@ -158,7 +158,7 @@ export default function OurStoryPage() {
               placeholder="blur"
               className="aspect-[3/4] w-full rounded-lg object-cover lg:aspect-auto lg:h-96"
             />
-            <figcaption className="mt-2 text-sm text-muted">Elevators carry the coffee from one machine to the next.</figcaption>
+            <figcaption className="mt-2 text-sm text-muted"><T k="capElevators" /></figcaption>
           </figure>
         </div>
       </section>

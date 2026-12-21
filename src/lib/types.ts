@@ -85,3 +85,25 @@ export interface FarmerPayment {
   paidOn: string; // ISO date
   method: "MTN MoMo" | "Orange Money" | "Cash";
 }
+
+/** A lot of green coffee the cooperative has for sale to roasters and exporters. */
+export interface SaleLot {
+  /** The lot code printed on the bags, e.g. "GV-2027-001". */
+  code: string;
+  /** "Washed", "Natural" or "Honey". */
+  process: string;
+  /** Arabica variety, e.g. "Java". Empty if not known. */
+  variety: string;
+  /** Village or area the cherries came from. */
+  origin: string;
+  /** Altitude range in metres, e.g. "1,700 to 1,900 m". */
+  altitude: string;
+  /** Grade or screen size, e.g. "Grade 1, screen 17+". */
+  grade: string;
+  /** Harvest month and year, e.g. "January 2027". */
+  harvest: string;
+  /** Weight of one bag in kilograms. */
+  bagKg: number;
+  /** Bags still available. */
+  bagsAvailable: number;
+}

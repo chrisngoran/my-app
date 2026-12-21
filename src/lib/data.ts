@@ -1,6 +1,6 @@
 // Sample data for the demo. Every name, figure and story here is invented for
 // illustration and will be replaced by the cooperative's real records.
-import type { CoffeeLot, Farmer, FarmerPayment, Order, Product } from "./types";
+import type { CoffeeLot, Farmer, FarmerPayment, Order, Product, SaleLot } from "./types";
 
 export const cooperative = {
   name: "GREENVENTURES Cooperative Society Ltd",
@@ -9,7 +9,7 @@ export const cooperative = {
   phone: "+237 681 13 99 79",
   /** WhatsApp number in international format without + or spaces. Calls go to the same number. */
   whatsapp: "237681139979",
-  email: "contact@greenventure.example",
+  email: "greenventures31@yahoo.com",
   /** The cooperative's Facebook page address. Empty hides the "Follow us" links until there is one. */
   facebook: "",
   story:
@@ -28,6 +28,25 @@ export const cooperative = {
  * - lots: lot codes, harvest dates, cupping scores and lot records (/trace).
  */
 export const published: { prices: boolean; farmers: boolean; lots: boolean } = { prices: false, farmers: false, lots: false };
+
+/**
+ * Green coffee lots for sale, shown on /buy and the home page. Empty until the
+ * cooperative's real lots are known; the site then says lots are coming and
+ * invites buyers to ask for a sample. To add a lot, copy this shape:
+ *
+ *   {
+ *     code: "GV-2027-001",
+ *     process: "Washed",
+ *     variety: "Java",
+ *     origin: "Mbve, Kumbo",
+ *     altitude: "1,700 to 1,900 m",
+ *     grade: "Grade 1",
+ *     harvest: "January 2027",
+ *     bagKg: 60,
+ *     bagsAvailable: 40,
+ *   },
+ */
+export const saleLots: SaleLot[] = [];
 
 export const farmers: Farmer[] = [
   {
