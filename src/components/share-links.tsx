@@ -1,5 +1,6 @@
 import { cooperative } from "@/lib/data";
 import { siteUrl } from "@/lib/qr";
+import { T } from "@/components/t";
 
 /** The Facebook "f" mark, drawn here so no script or image is loaded from Facebook. */
 export function FacebookMark({ className = "h-5 w-5" }: { className?: string }) {
@@ -20,7 +21,7 @@ export function ShareLinks({ path, text }: { path: string; text: string }) {
   const link = "inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-foreground pointer-fine:hover:border-accent";
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
-      <span className="text-sm text-muted">Share:</span>
+      <span className="text-sm text-muted"><T k="share" /></span>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" className={link}>
         <FacebookMark className="h-4 w-4 text-[#1877F2]" />
         Facebook

@@ -7,6 +7,7 @@ import { signOutCustomer } from "@/lib/customer-actions";
 import { customerId } from "@/lib/customer-session";
 import { customerById, hasDatabase, ordersForCustomer } from "@/lib/db";
 import { googleClientConfigured } from "@/lib/google-auth";
+import { T } from "@/components/t";
 
 export const metadata: Metadata = {
   title: "My account",
@@ -21,7 +22,7 @@ const SIGNIN_ERRORS: Record<string, string> = {
 export default function AccountPage({ searchParams }: { searchParams: Promise<{ signin?: string }> }) {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8">
-      <h1 className="type-h2 text-brand">My account</h1>
+      <h1 className="type-h2 text-brand"><T k="myAccount" /></h1>
       <Suspense fallback={<div className="mt-6 h-40 animate-pulse rounded-2xl bg-border/40 motion-reduce:animate-none" />}>
         <Account searchParams={searchParams} />
       </Suspense>
@@ -38,7 +39,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
     const canSignIn = hasDatabase() && googleClientConfigured();
     return (
       <div className="mt-4 max-w-md">
-        <p className="text-muted">Sign in to see every order you have sent, and where each one is.</p>
+        <p className="text-muted"><T k="accountLead" /></p>
         {SIGNIN_ERRORS[reason] && (
           <p role="alert" className="mt-4 text-sm font-medium text-danger">
             {SIGNIN_ERRORS[reason]}
@@ -50,15 +51,15 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
             className="press mt-5 flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-field-border bg-surface px-4 font-semibold text-foreground pointer-fine:hover:bg-background"
           >
             <GoogleMark />
-            Continue with Google
+            <T k="continueWithGoogle" />
           </a>
         ) : (
-          <p className="mt-5 text-sm text-muted">Accounts are not switched on yet.</p>
+          <p className="mt-5 text-sm text-muted"><T k="accountsOff" /></p>
         )}
         <p className="mt-6 text-sm text-muted">
           No account needed to order or to follow one order:{" "}
           <Link href="/track" className="font-semibold text-accent underline underline-offset-[3px]">
-            Track my order
+            <T k="trackMyOrder" />
           </Link>
           .
         </p>
@@ -80,14 +81,14 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
       <p className="mt-2 text-muted [overflow-wrap:anywhere]">
         Signed in as {customer.name ? `${customer.name} (${customer.email})` : customer.email}.
       </p>
-      <h2 className="type-title mt-8 text-brand">My orders</h2>
+      <h2 className="type-title mt-8 text-brand"><T k="myOrders" /></h2>
       {failed ? (
-        <p className="mt-3 text-sm text-muted">Your orders could not be loaded just now. Try again in a minute.</p>
+        <p className="mt-3 text-sm text-muted"><T k="ordersLoadFailed" /></p>
       ) : orders.length === 0 ? (
         <p className="mt-3 text-muted">
           No orders yet. Orders you send on WhatsApp while signed in appear here.{" "}
           <Link href="/shop" className="font-semibold text-accent underline underline-offset-[3px]">
-            Browse the coffee
+            <T k="browseCoffee" />
           </Link>
         </p>
       ) : (
@@ -99,7 +100,7 @@ async function Account({ searchParams }: { searchParams: Promise<{ signin?: stri
       )}
       <form action={signOutCustomer} className="mt-8">
         <button type="submit" className="btn btn-secondary w-full">
-          Sign out
+          <T k="signOut" />
         </button>
       </form>
     </>

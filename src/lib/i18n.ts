@@ -123,6 +123,69 @@ const T = {
     myAccount: "My account",
     ourFarmers: "Our farmers",
     allRightsReserved: "All rights reserved.",
+    traceHeroLead: "Every bag of GREENVENTURES coffee carries a lot code. Scan the QR code or type the code below to see who grew your coffee, where, when it was harvested and how it scored.",
+    traceHero: "Trace your bag to the farm",
+    traceHowHeading: "How traceability works",
+    traceHowLead: "Each step is recorded by the cooperative against the lot code.",
+    traceStep1Title: "Picked on the farm",
+    traceStep1Text: "Members hand-pick only ripe red cherries on their family plots across the Bui highlands.",
+    traceStep2Title: "Weighed and recorded",
+    traceStep2Text: "At collection, every delivery is weighed and logged against the farmer who grew it.",
+    traceStep3Title: "Processed as a lot",
+    traceStep3Text: "Cherries are washed, honey-processed or sun-dried together and given a unique lot code.",
+    traceStep4Title: "Cupped and graded",
+    traceStep4Text: "Each lot is tested for moisture, screen size and defects, then cupped and scored.",
+    traceStep5Title: "Printed on your bag",
+    traceStep5Text: "The lot code and QR code on your bag link straight back to this record.",
+    trackLead: "Type the reference from your WhatsApp order message. It looks like GV-7K3PQ.",
+    trackBadRef: "That does not look like an order reference. Check the letters after GV-.",
+    trackNoDb: "Order tracking starts once the shop is connected to its database.",
+    tryAgainLater: "The order list could not be reached just now. Try again in a minute.",
+    accountLead: "Sign in to see every order you have sent, and where each one is.",
+    continueWithGoogle: "Continue with Google",
+    accountsOff: "Accounts are not switched on yet.",
+    myOrders: "My orders",
+    ordersLoadFailed: "Your orders could not be loaded just now. Try again in a minute.",
+    browseCoffee: "Browse the coffee",
+    signOut: "Sign out",
+    backToOrder: "Back to your order",
+    sendYourOrder: "Send your order",
+    sendOrderLead: "Add your name and town. Your order opens in WhatsApp, ready to send.",
+    thanksPressSend: "Thank you. Now press Send in WhatsApp.",
+    trackThisOrder: "Track this order",
+    startNewOrder: "Start a new order",
+    backToShop: "Back to the shop",
+    signInWithGoogle: "Sign in with Google",
+    yourDetails: "Your details",
+    fullName: "Full name",
+    townOrCity: "Town or city",
+    delivery: "Delivery",
+    yourOrder: "Your order",
+    coffeeTotal: "Coffee total",
+    deliveryEstimate: "Delivery (estimate)",
+    estimatedTotal: "Estimated total",
+    sendOrderOnWhatsApp: "Send order on WhatsApp",
+    noPaymentNow: "No payment now. We confirm your order, then you pay by MTN MoMo or Orange Money.",
+    orderEmpty: "Your order is empty",
+    orderEmptyLead: "Pick a coffee from this harvest, then send the order on WhatsApp.",
+    notSaving: "Your browser is not saving your order. Send it before you leave this page.",
+    coffeeInOrder: "Coffee in your order",
+    noLongerAvailable: "No longer available",
+    leftOut: "These are left out of your order.",
+    continueShopping: "Continue shopping",
+    feeNextStep: "The fee for your town is shown on the next step and confirmed on WhatsApp.",
+    continueToSend: "Continue to send order",
+    orderPayLine: "Order on WhatsApp or by phone. Pay by MTN MoMo or Orange Money.",
+    atCooperative: "At the cooperative",
+    capSorting: "Sorting green coffee by hand, bean by bean, before it is bagged.",
+    capMill: "Our mill, where dried coffee is processed.",
+    capElevators: "Elevators carry the coffee from one machine to the next.",
+    notOnSale: "This coffee is not on sale at the moment.",
+    notOnSaleLead: "Browse the shop for coffee available now, or ask us on WhatsApp when it will be back.",
+    showAllCoffee: "Show all coffee",
+    noCoffeeHere: "No coffee on sale here right now. Ask us on WhatsApp about the next roast, or browse the whole shop.",
+    browseShop: "Browse the shop",
+    share: "Share:",
   },
   fr: {
     // Nav / header
@@ -244,6 +307,69 @@ const T = {
     myAccount: "Mon compte",
     ourFarmers: "Nos agriculteurs",
     allRightsReserved: "Tous droits réservés.",
+    traceHeroLead: "Chaque sac de café GREENVENTURES porte un code de lot. Scannez le code QR ou saisissez le code ci-dessous pour voir qui a cultivé votre café, où, quand il a été récolté et comment il a été noté.",
+    traceHero: "Retracez votre sac jusqu'à la ferme",
+    traceHowHeading: "Comment fonctionne la traçabilité",
+    traceHowLead: "Chaque étape est enregistrée par la coopérative avec le code du lot.",
+    traceStep1Title: "Cueilli à la ferme",
+    traceStep1Text: "Les membres ne cueillent à la main que les cerises rouges et mûres sur leurs parcelles familiales des hautes terres du Bui.",
+    traceStep2Title: "Pesé et enregistré",
+    traceStep2Text: "À la collecte, chaque livraison est pesée et enregistrée au nom de l'agriculteur qui l'a cultivée.",
+    traceStep3Title: "Transformé en lot",
+    traceStep3Text: "Les cerises sont lavées, traitées en honey ou séchées au soleil ensemble, et reçoivent un code de lot unique.",
+    traceStep4Title: "Dégusté et classé",
+    traceStep4Text: "Chaque lot est contrôlé pour l'humidité, le calibre et les défauts, puis dégusté et noté.",
+    traceStep5Title: "Imprimé sur votre sac",
+    traceStep5Text: "Le code de lot et le code QR de votre sac renvoient directement à cette fiche.",
+    trackLead: "Saisissez la référence de votre message de commande WhatsApp. Elle ressemble à GV-7K3PQ.",
+    trackBadRef: "Cela ne ressemble pas à une référence de commande. Vérifiez les lettres après GV-.",
+    trackNoDb: "Le suivi des commandes démarre une fois la boutique reliée à sa base de données.",
+    tryAgainLater: "La liste des commandes est inaccessible pour le moment. Réessayez dans une minute.",
+    accountLead: "Connectez-vous pour voir toutes vos commandes et où en est chacune.",
+    continueWithGoogle: "Continuer avec Google",
+    accountsOff: "Les comptes ne sont pas encore activés.",
+    myOrders: "Mes commandes",
+    ordersLoadFailed: "Vos commandes n'ont pas pu être chargées. Réessayez dans une minute.",
+    browseCoffee: "Voir le café",
+    signOut: "Se déconnecter",
+    backToOrder: "Retour à votre commande",
+    sendYourOrder: "Envoyez votre commande",
+    sendOrderLead: "Ajoutez votre nom et votre ville. Votre commande s'ouvre dans WhatsApp, prête à être envoyée.",
+    thanksPressSend: "Merci. Appuyez maintenant sur Envoyer dans WhatsApp.",
+    trackThisOrder: "Suivre cette commande",
+    startNewOrder: "Nouvelle commande",
+    backToShop: "Retour à la boutique",
+    signInWithGoogle: "Se connecter avec Google",
+    yourDetails: "Vos coordonnées",
+    fullName: "Nom complet",
+    townOrCity: "Ville",
+    delivery: "Livraison",
+    yourOrder: "Votre commande",
+    coffeeTotal: "Total café",
+    deliveryEstimate: "Livraison (estimation)",
+    estimatedTotal: "Total estimé",
+    sendOrderOnWhatsApp: "Envoyer la commande sur WhatsApp",
+    noPaymentNow: "Aucun paiement maintenant. Nous confirmons votre commande, puis vous payez par MTN MoMo ou Orange Money.",
+    orderEmpty: "Votre commande est vide",
+    orderEmptyLead: "Choisissez un café de cette récolte, puis envoyez la commande sur WhatsApp.",
+    notSaving: "Votre navigateur n'enregistre pas votre commande. Envoyez-la avant de quitter cette page.",
+    coffeeInOrder: "Café dans votre commande",
+    noLongerAvailable: "Plus disponible",
+    leftOut: "Ces articles sont retirés de votre commande.",
+    continueShopping: "Continuer vos achats",
+    feeNextStep: "Les frais pour votre ville s'affichent à l'étape suivante et sont confirmés sur WhatsApp.",
+    continueToSend: "Continuer vers l'envoi",
+    orderPayLine: "Commandez sur WhatsApp ou par téléphone. Payez par MTN MoMo ou Orange Money.",
+    atCooperative: "À la coopérative",
+    capSorting: "Tri du café vert à la main, grain par grain, avant l'ensachage.",
+    capMill: "Notre usine, où le café séché est transformé.",
+    capElevators: "Des élévateurs transportent le café d'une machine à l'autre.",
+    notOnSale: "Ce café n'est pas en vente pour le moment.",
+    notOnSaleLead: "Parcourez la boutique pour le café disponible, ou demandez-nous sur WhatsApp quand il reviendra.",
+    showAllCoffee: "Voir tout le café",
+    noCoffeeHere: "Aucun café en vente ici pour le moment. Demandez-nous la prochaine torréfaction sur WhatsApp, ou parcourez toute la boutique.",
+    browseShop: "Parcourir la boutique",
+    share: "Partager :",
   },
 } as const;
 
@@ -365,6 +491,69 @@ export interface Translations {
   myAccount: string;
   ourFarmers: string;
   allRightsReserved: string;
+  traceHeroLead: string;
+  traceHero: string;
+  traceHowHeading: string;
+  traceHowLead: string;
+  traceStep1Title: string;
+  traceStep1Text: string;
+  traceStep2Title: string;
+  traceStep2Text: string;
+  traceStep3Title: string;
+  traceStep3Text: string;
+  traceStep4Title: string;
+  traceStep4Text: string;
+  traceStep5Title: string;
+  traceStep5Text: string;
+  trackLead: string;
+  trackBadRef: string;
+  trackNoDb: string;
+  tryAgainLater: string;
+  accountLead: string;
+  continueWithGoogle: string;
+  accountsOff: string;
+  myOrders: string;
+  ordersLoadFailed: string;
+  browseCoffee: string;
+  signOut: string;
+  backToOrder: string;
+  sendYourOrder: string;
+  sendOrderLead: string;
+  thanksPressSend: string;
+  trackThisOrder: string;
+  startNewOrder: string;
+  backToShop: string;
+  signInWithGoogle: string;
+  yourDetails: string;
+  fullName: string;
+  townOrCity: string;
+  delivery: string;
+  yourOrder: string;
+  coffeeTotal: string;
+  deliveryEstimate: string;
+  estimatedTotal: string;
+  sendOrderOnWhatsApp: string;
+  noPaymentNow: string;
+  orderEmpty: string;
+  orderEmptyLead: string;
+  notSaving: string;
+  coffeeInOrder: string;
+  noLongerAvailable: string;
+  leftOut: string;
+  continueShopping: string;
+  feeNextStep: string;
+  continueToSend: string;
+  orderPayLine: string;
+  atCooperative: string;
+  capSorting: string;
+  capMill: string;
+  capElevators: string;
+  notOnSale: string;
+  notOnSaleLead: string;
+  showAllCoffee: string;
+  noCoffeeHere: string;
+  browseShop: string;
+  share: string;
 }
 
 export function getT(lang: Lang): Translations {

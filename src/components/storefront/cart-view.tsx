@@ -10,6 +10,7 @@ import { formatWeight, SHIPPING_XAF } from "./catalog";
 import { QuantityStepper } from "./quantity-stepper";
 import { isUploadedImage } from "@/lib/catalog-clean";
 import { productHref } from "@/lib/catalog-clean";
+import { T } from "@/components/t";
 
 /** "250 g, light roast" / "1 kg, unroasted": the weight and roast as one comma phrase. */
 export function productMeta(product: Pick<CatalogProduct, "weightGrams" | "roast" | "category">) {
@@ -111,10 +112,10 @@ export function EmptyCart() {
           strokeLinejoin="round"
         />
       </svg>
-      <h2 className="type-h2 mt-4 text-brand">Your order is empty</h2>
-      <p className="mt-3 max-w-[50ch] text-foreground">Pick a coffee from this harvest, then send the order on WhatsApp.</p>
+      <h2 className="type-h2 mt-4 text-brand"><T k="orderEmpty" /></h2>
+      <p className="mt-3 max-w-[50ch] text-foreground"><T k="orderEmptyLead" /></p>
       <Link href="/shop" className="btn btn-primary btn-lg mt-6">
-        Shop the harvest
+        <T k="shopHarvest" />
       </Link>
     </div>
   );
@@ -168,7 +169,7 @@ function NotSavedNote() {
   return (
     <p role="status" className="mb-6 flex max-w-2xl items-start gap-2 rounded-lg bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
       <AlertMark className="mt-0.5 h-4 w-4" />
-      <span>Your browser is not saving your order. Send it before you leave this page.</span>
+      <span><T k="notSaving" /></span>
     </p>
   );
 }
@@ -228,7 +229,7 @@ export function CartView() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-12">
         <section aria-labelledby="cart-items-heading" className="min-w-0">
           <h2 id="cart-items-heading" className="sr-only">
-            Coffee in your order
+            <T k="coffeeInOrder" />
           </h2>
           {lines.length > 0 && (
             <ul className="divide-y divide-border border-y border-border">
@@ -283,8 +284,8 @@ export function CartView() {
           )}
           {unavailable.length > 0 && (
             <div className={lines.length > 0 ? "mt-6" : ""}>
-              <h3 className="type-label text-brand">No longer available</h3>
-              <p className="mt-1 text-sm text-muted">These are left out of your order.</p>
+              <h3 className="type-label text-brand"><T k="noLongerAvailable" /></h3>
+              <p className="mt-1 text-sm text-muted"><T k="leftOut" /></p>
               <ul className="mt-2 divide-y divide-border border-y border-border">
                 {unavailable.map((p) => (
                   <li key={p.slug} className="flex items-center justify-between gap-3 py-1 text-sm">
@@ -308,7 +309,7 @@ export function CartView() {
             className="mt-3 -ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-1 text-sm font-semibold text-accent underline underline-offset-[3px] hover:decoration-2"
           >
             <ChevronLeft />
-            Continue shopping
+            <T k="continueShopping" />
           </Link>
         </section>
 
@@ -316,32 +317,32 @@ export function CartView() {
         <aside aria-labelledby="cart-total-heading" className="min-w-0 rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 id="cart-total-heading" className="type-label text-brand">
-              Coffee total
+              <T k="coffeeTotal" />
             </h2>
             <Price xaf={subtotalXaf} className="type-data ml-auto text-right text-2xl text-brand" />
           </div>
           <dl className="mt-3 border-t border-border pt-3 text-sm">
             <div className="flex flex-wrap justify-between gap-x-3">
-              <dt className="text-muted">Delivery (estimate)</dt>
+              <dt className="text-muted"><T k="deliveryEstimate" /></dt>
               <dd className="ml-auto text-right">
                 From <Price xaf={SHIPPING_XAF.local} />
               </dd>
             </div>
           </dl>
-          <p className="mt-1 text-sm text-muted">The fee for your town is shown on the next step and confirmed on WhatsApp.</p>
+          <p className="mt-1 text-sm text-muted"><T k="feeNextStep" /></p>
           {lines.length > 0 ? (
             <Link href="/order" className="btn btn-primary btn-lg mt-5 w-full">
-              Continue to send order
+              <T k="continueToSend" />
             </Link>
           ) : (
             <p className="mt-5 rounded-lg bg-background px-4 pt-3 pb-1 text-sm text-muted">
               Nothing in your order can be ordered right now.{" "}
               <Link href="/shop" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-[3px]">
-                Shop the harvest
+                <T k="shopHarvest" />
               </Link>
             </p>
           )}
-          <p className="mt-3 text-sm text-muted">Order on WhatsApp or by phone. Pay by MTN MoMo or Orange Money.</p>
+          <p className="mt-3 text-sm text-muted"><T k="orderPayLine" /></p>
         </aside>
       </div>
       {/* Fixed, so it takes no grid cell. */}
