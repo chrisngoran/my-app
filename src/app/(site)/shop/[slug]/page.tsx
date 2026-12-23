@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: product.name,
     description: product.description,
+    ...(published.products ? {} : { robots: { index: false } }),
     // The card Facebook and WhatsApp show when this coffee's link is shared. No price on it: shared cards are kept for weeks.
     openGraph: {
       type: "website",

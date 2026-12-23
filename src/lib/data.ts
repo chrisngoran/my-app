@@ -26,8 +26,10 @@ export const cooperative = {
  *   (database connected) still shows.
  * - farmers: farmer names, villages, altitudes and stories.
  * - lots: lot codes, harvest dates, cupping scores and lot records (/trace).
+ * - products: the shop's coffees (/shop). Off: the shop pages still open, but
+ *   Google is asked not to list them and they stay out of the sitemap.
  */
-export const published: { prices: boolean; farmers: boolean; lots: boolean } = { prices: false, farmers: false, lots: false };
+export const published: { prices: boolean; farmers: boolean; lots: boolean; products: boolean } = { prices: false, farmers: false, lots: false, products: false };
 
 /**
  * Green coffee lots for sale, shown on /buy and the home page. Empty until the

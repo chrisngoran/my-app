@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { published } from "@/lib/data";
 import { hasDatabase } from "@/lib/db";
 import { allFarmers, marketProducts } from "@/lib/market";
 
 export const metadata: Metadata = {
   title: "Our farmers",
   description: "Buy coffee directly from the family farmers of GREENVENTURES Cooperative in Kumbo, Cameroon.",
+  // Empty until farmers put coffee on sale, so search engines leave it out for now.
+  ...(published.farmers ? {} : { robots: { index: false } }),
 };
 
 export default function FarmersPage() {

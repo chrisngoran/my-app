@@ -4,11 +4,13 @@ import { T } from "@/components/t";
 import { ShopMarketSection } from "@/components/market/shop-market-section";
 import { ProductCard } from "@/components/storefront/product-card";
 import { ShopCatalog, ShopCatalogFallback } from "@/components/storefront/shop-catalog";
-import { products } from "@/lib/data";
+import { products, published } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Shop",
   description: "Roasted coffee, green Arabica, micro-lots and subscriptions from GREENVENTURES Cooperative in Kumbo, Cameroon.",
+  // The coffees listed here are still samples, so search engines leave the page out until they are real.
+  ...(published.products ? {} : { robots: { index: false } }),
 };
 
 export default function ShopPage() {
