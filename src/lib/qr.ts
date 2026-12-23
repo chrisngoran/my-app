@@ -4,9 +4,10 @@ import QRCode from "qrcode";
  * The site's public address, written into every printed QR code. It is set
  * here rather than read from Vercel's settings: an environment value once
  * pointed the codes at another site's address, and a bag already printed
- * cannot be fixed. Change it here when the site moves to its own domain.
+ * cannot be fixed. The old address, my-app-gray-three-39.vercel.app, still
+ * serves the site, so codes printed with it keep working.
  */
-const SITE_URL = "https://my-app-gray-three-39.vercel.app";
+const SITE_URL = "https://greenventurescoffee.online";
 
 /** Public base URL of the site, without a trailing slash. */
 export function siteUrl() {
