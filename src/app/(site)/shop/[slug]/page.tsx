@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/qr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -70,7 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}${product.image}`,
+    image: `${siteUrl()}${product.image}`,
     brand: { "@type": "Brand", name: "GREENVENTURES" },
     // Only real prices go into search results.
     offers: published.prices ? {

@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: ["/admin", "/portal", "/staff", "/account", "/farmer"] },
       { userAgent: AI_CRAWLERS, disallow: "/" },
     ],
+    sitemap: `${siteUrl()}/sitemap.xml`,
     host: siteUrl(),
   };
 }

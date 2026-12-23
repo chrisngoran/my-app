@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/qr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,7 +49,7 @@ export default function Home() {
     "@type": "Organization",
     name: cooperative.name,
     alternateName: cooperative.shortName,
-    url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+    url: siteUrl(),
     logo: "/icon.png",
     email: cooperative.email,
     telephone: cooperative.phone,
